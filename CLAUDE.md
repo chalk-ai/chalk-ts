@@ -86,6 +86,12 @@ The library provides two client implementations:
 - Auto-generated protobuf definitions using `@bufbuild/protobuf`
 - Located under `chalk/`, `google/`, and `gen_bq_schema/` namespaces
 
+#### Generated Connect Bindings (`src/connect/gen/`)
+- protobuf-es messages and service descriptors behind `@chalk-ai/client/connect/chalk/*`
+- Generated from Chalk's protobuf definitions, which live outside this repository. Do not edit these files by hand.
+- Updates arrive as a `Regenerate Connect bindings` pull request on the `codegen/connect-protos` branch, opened automatically when the definitions change. The next update overwrites any other change under this directory.
+- The helpers in `src/connect/*.ts` are hand-written.
+
 ### Data Formats
 
 - **Feather/Apache Arrow**: Used for bulk query serialization in HTTP client

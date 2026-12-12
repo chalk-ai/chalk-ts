@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createRequire } from "node:module";
+import { build } from "esbuild";
+
+if (process.argv.includes("--ci-only") && process.env.GITHUB_ACTIONS !== "true") {
+  process.exit(0);
+}
+
+const require = createRequire(import.meta.url);
+const consumer = mkdtempSync(join(tmpdir(), "chalk-ts-consumer-"));
+const run = (command, args) => execFileSync(command, args, { cwd: consumer, stdio: "inherit" });
+
+try {
+  const [packed] = JSON.parse(
+    execFileSync("npm", ["pack", "--json", "--pack-destination", consumer], { encoding: "utf8" }),
+  );
+  writeFileSync(join(consumer, "package.json"), '{"private":true,"type":"module"}\n');
+  run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", join(consumer, packed.filename)]);
+
+  const entry = join(consumer, "connect.mts");
+  writeFileSync(entry, `
+import { createClient } from "@connectrpc/connect";
+import { createChalkTransport, getChalkDeploymentContext } from "@chalk-ai/client/connect";
+import { ChartsService } from "@chalk-ai/client/connect/chalk/server/v1/chart";
+
+export async function loadCharts() {
+  const context = await getChalkDeploymentContext();
+  const client = createClient(ChartsService, createChalkTransport({ baseUrl: context.rpcBasePath }));
+  return client.getChartSnapshot({ clusterId: "cluster" });
+}
+`);
+  for (const [module, resolution] of [["NodeNext", "NodeNext"], ["ESNext", "Bundler"]]) {
+    run(process.execPath, [require.resolve("typescript/bin/tsc"), "--strict", "--noEmit",
+      "--target", "ES2022", "--module", module, "--moduleResolution", resolution, entry]);
+  }
+  const { metafile } = await build({
+    absWorkingDir: consumer,
+    entryPoints: [entry],
+    platform: "browser",
+    bundle: true,
+    metafile: true,
+    write: false,
+  });
+  assert.ok(
+    Object.keys(metafile.inputs).every((file) => !file.includes("node_modules/@grpc/grpc-js/")),
+    "the browser bundle must exclude grpc-js",
+  );
+
+  run(process.execPath, ["--input-type=module", "-e", `
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { createClient } from "@connectrpc/connect";
+import { createChalkTransport, getChalkDeploymentContext } from "@chalk-ai/client/connect";
+import { ChartsService } from "@chalk-ai/client/connect/chalk/server/v1/chart";
+
+const require = createRequire(import.meta.url);
+assert.equal(typeof require("@chalk-ai/client").ChalkGRPCClient, "function");
+
+const origin = "https://site.example";
+const context = await getChalkDeploymentContext({
+  origin,
+  fetch: async (url) => {
+    assert.equal(url, origin + "/api/chalk-context");
+    return Response.json({ projectId: "project", environmentId: "env", teamId: "team", rpcBasePath: "/api/chalk" });
+  },
+});
+const client = createClient(ChartsService, createChalkTransport({
+  baseUrl: context.rpcBasePath,
+  origin,
+  useBinaryFormat: false,
+  fetch: async (url, init) => {
+    assert.equal(String(url), origin + "/api/chalk/chalk.server.v1.ChartsService/GetChartSnapshot");
+    assert.equal(new Headers(init.headers).get("authorization"), null);
+    const request = await new Response(init.body).json();
+    assert.equal(request.clusterId, "cluster");
+    return Response.json({ sqlQueryStrings: ["select 1"] });
+  },
+}));
+assert.deepEqual((await client.getChartSnapshot({ clusterId: "cluster" })).sqlQueryStrings, ["select 1"]);
+`]);
+} finally {
+  rmSync(consumer, { recursive: true, force: true });
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "build/connect",
+    "rootDir": "src/connect",
+    "target": "ES2022",
+    "types": []
+  },
+  "include": ["src/connect"],
+  "exclude": []
+}
