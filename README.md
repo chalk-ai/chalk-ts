@@ -11,6 +11,32 @@ TypeScript client for Chalk.
 $ yarn add @chalk-ai/client
 ```
 
+## Browser RPC through the Chalk web server
+
+For sites served by `scaling-group-web-server`, import the Connect transport and
+deployment context from `@chalk-ai/client/connect`. Calls go to the site's
+`/api/chalk` proxy, which authenticates with the scaling group's Chalk identity.
+
+```sh
+npm install @chalk-ai/client @connectrpc/connect
+```
+
+```ts
+import { createClient } from "@connectrpc/connect";
+import { createChalkTransport, getChalkDeploymentContext } from "@chalk-ai/client/connect";
+import { ChartsService } from "@chalk-ai/client/connect/chalk/server/v1/chart";
+
+const context = await getChalkDeploymentContext();
+const charts = createClient(ChartsService, createChalkTransport({ baseUrl: context.rpcBasePath }));
+```
+
+Service modules under `@chalk-ai/client/connect/chalk/` mirror the public
+protobuf paths. Use ES module imports and TypeScript 5.7 or newer with a
+module resolution mode that supports package exports.
+The deployment context also provides `projectId`,
+`environmentId`, and `teamId` for requests that need them. In Node, pass an
+absolute URL to each helper or provide `origin` to resolve the default paths.
+
 ## Generate Types
 
 Starting in your Chalk project directory, run:
