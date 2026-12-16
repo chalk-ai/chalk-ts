@@ -57,6 +57,7 @@ export class ChalkGRPCClient<TFeatureMap = Record<string, ChalkScalar>>
     return new ChalkGRPCService({
       additionalHeaders: opts?.additionalHeaders,
       endpoint: queryEndpoint,
+      defaultTimeout: opts?.defaultTimeout,
       credentialsHolder: this.credentials,
       clientOptions: opts?.grpcClientOptions,
     });

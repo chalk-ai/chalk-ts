@@ -70,11 +70,45 @@ export interface RawQueryResponseMeta {
 const APPLICATION_JSON = "application/json;charset=utf-8";
 const APPLICATION_OCTET = "application/octet-stream";
 
-const DEFAULT_ONLINE_QUERY_RETRY_CONFIG: RetryConfig = {
-  maxRetries: 1,
-  initialDelayMs: 0,
-  retryableStatusCodes: [503],
-};
+const wakeBackoff = resolveRetryConfig({
+  initialDelayMs: 250,
+  maxDelayMs: 5000,
+  enableJitter: false,
+});
+
+export async function retryQuery<T>(
+  call: (remaining?: number) => Promise<T>,
+  status: number,
+  direct: () => boolean,
+  timeout?: number
+): Promise<T> {
+  const deadline = timeout == null ? Infinity : Date.now() + timeout;
+  let stop: number | undefined;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await call(
+        timeout == null ? undefined : Math.max(0, deadline - Date.now())
+      );
+    } catch (error) {
+      if (!isChalkError(error) || error.httpStatus !== status || !direct())
+        throw error;
+      const message =
+        status === 503 ? error.message : error.httpStatusText ?? "";
+      if (
+        !/scaling up from zero|upstream connect error|no healthy upstream/i.test(
+          message.slice(0, 512)
+        )
+      ) {
+        throw error;
+      }
+      stop ??= Math.min(deadline, Date.now() + 60_000);
+      const delay = calculateRetryDelay(attempt, wakeBackoff);
+      if (Date.now() + delay >= stop) throw error;
+      await awaitTimeout(delay);
+      if (Date.now() >= stop) throw error;
+    }
+  }
+}
 
 async function awaitTimeout(timeout: number): Promise<void> {
   return new Promise((resolve) => {
@@ -289,6 +323,7 @@ export class ChalkHTTPService {
     requestBody?: TRequestBody;
     responseBody?: TResponseBody;
     binaryResponseBody?: boolean;
+    onlineQuery?: boolean;
     retryConfig?: RetryConfig;
   }) {
     const makeRequest = async (
@@ -348,7 +383,8 @@ export class ChalkHTTPService {
       const effectiveRetryConfig =
         callArgs.retryConfig ?? opts.retryConfig ?? this.defaultRetryConfig;
 
-      try {
+      let redirected = false;
+      const send = async (remaining?: number) => {
         const result = await retryFetch(
           this.fetchClient,
           urlJoin(callArgs.baseUrl, opts.path),
@@ -357,15 +393,19 @@ export class ChalkHTTPService {
             headers,
             body: body as any,
             signal:
-              effectiveTimeout != null
-                ? AbortSignal.timeout(effectiveTimeout)
-                : undefined,
+              remaining != null ? AbortSignal.timeout(remaining) : undefined,
           },
           this.maxNetworkRetries,
           100,
           effectiveRetryConfig
         );
         if (result.status < 200 || result.status >= 300) {
+          if (opts.onlineQuery && result.status === 503) {
+            redirected =
+              result.redirected ||
+              (!!result.url &&
+                new URL(result.url).host !== new URL(callArgs.baseUrl).host);
+          }
           const errorText = await result.text();
           throw new ChalkError(errorText, {
             httpStatus: result.status,
@@ -373,6 +413,17 @@ export class ChalkHTTPService {
           });
         }
 
+        return result;
+      };
+
+      try {
+        const direct = () =>
+          !!opts.onlineQuery &&
+          !effectiveRetryConfig &&
+          !redirected &&
+          !headers.has("X-Chalk-Branch-Id") &&
+          !!callArgs.credentials?.isDirectEngine(callArgs.baseUrl);
+        const result = await retryQuery(send, 503, direct, effectiveTimeout);
         if (opts.binaryResponseBody) {
           return result.arrayBuffer() as any;
         } else {
@@ -477,7 +528,7 @@ export class ChalkHTTPService {
       planner_options?: { [index: string]: string | boolean | number };
     },
     responseBody: null! as ChalkOnlineQueryRawResponse,
-    retryConfig: DEFAULT_ONLINE_QUERY_RETRY_CONFIG,
+    onlineQuery: true,
   });
 
   public v1_query_feather = this.createEndpoint({
@@ -486,7 +537,7 @@ export class ChalkHTTPService {
     authKind: "required",
     requestBody: null! as ArrayBufferLike,
     binaryResponseBody: true,
-    retryConfig: DEFAULT_ONLINE_QUERY_RETRY_CONFIG,
+    onlineQuery: true,
   });
 
   public v1_upload_single = this.createEndpoint({
