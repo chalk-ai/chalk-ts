@@ -70,11 +70,60 @@ export interface RawQueryResponseMeta {
 const APPLICATION_JSON = "application/json;charset=utf-8";
 const APPLICATION_OCTET = "application/octet-stream";
 
-const DEFAULT_ONLINE_QUERY_RETRY_CONFIG: RetryConfig = {
-  maxRetries: 1,
-  initialDelayMs: 0,
-  retryableStatusCodes: [503],
-};
+const wakeBackoff = resolveRetryConfig({
+  initialDelayMs: 250,
+  maxDelayMs: 5000,
+  enableJitter: false,
+});
+
+export async function retryQuery<T>(
+  call: (remaining?: number) => Promise<T>,
+  status: number | undefined,
+  direct: () => boolean,
+  timeout?: number,
+  config?: RetryConfig
+): Promise<T> {
+  const deadline = timeout == null ? Infinity : Date.now() + timeout;
+  const policy = resolveRetryConfig(config);
+  let stop = deadline;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await call(
+        timeout == null ? undefined : Math.max(0, deadline - Date.now())
+      );
+    } catch (error) {
+      if (!isChalkError(error) || error.httpStatus == null) throw error;
+      const grpc = status === 14;
+      const message = grpc ? error.httpStatusText ?? "" : error.message;
+      const wake =
+        error.httpStatus === status &&
+        /scaling up from zero|upstream connect error|no healthy upstream/i.test(
+          message.slice(0, 512)
+        );
+      if (wake && !direct()) throw error;
+      if (wake && !config) {
+        stop = Math.min(stop, Date.now() + 60_000);
+      } else {
+        const allowed = grpc
+          ? wake
+          : policy.retryableStatusCodes.includes(error.httpStatus);
+        if (
+          (!config && status !== 503) ||
+          !allowed ||
+          attempt >= policy.maxRetries
+        )
+          throw error;
+      }
+      const delay = calculateRetryDelay(
+        attempt,
+        wake && !config ? wakeBackoff : policy
+      );
+      if (Date.now() + delay >= stop) throw error;
+      await awaitTimeout(delay);
+      if (Date.now() >= stop) throw error;
+    }
+  }
+}
 
 async function awaitTimeout(timeout: number): Promise<void> {
   return new Promise((resolve) => {
@@ -168,70 +217,6 @@ async function retryFetchNetworkErrors(
   throw lastError;
 }
 
-/**
- * Outer retry function that handles HTTP status code errors.
- * Retries based on retryConfig for specific status codes with exponential backoff + jitter.
- * Calls retryFetchNetworkErrors internally, which handles network-level retries.
- */
-async function retryFetch(
-  fetch: CustomFetchClient,
-  url: string,
-  options: RequestInit,
-  maxNetworkRetries: number,
-  backoff = 100,
-  retryConfig?: RetryConfig
-): Promise<Response> {
-  // If no retry config provided, just do network error retries (backwards compatible)
-  if (retryConfig === undefined) {
-    return await retryFetchNetworkErrors(fetch, url, options, maxNetworkRetries, backoff);
-  }
-
-  const effectiveRetryConfig = resolveRetryConfig(retryConfig);
-  const maxAttempts = effectiveRetryConfig.maxRetries + 1; // +1 for initial attempt
-
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    try {
-      // Call inner function which handles network errors
-      const response = await retryFetchNetworkErrors(fetch, url, options, maxNetworkRetries, backoff);
-
-      // Check if response has a retryable status code
-      if (
-        response.status >= 200 &&
-        response.status < 300
-      ) {
-        // Success - return immediately
-        return response;
-      }
-
-      // Check if this status code is retryable
-      const isRetryableStatus = effectiveRetryConfig.retryableStatusCodes.includes(
-        response.status
-      );
-
-      const isLastAttempt = attempt === maxAttempts - 1;
-
-      if (!isRetryableStatus || isLastAttempt) {
-        // Not retryable or last attempt - return the error response
-        return response;
-      }
-
-      // This is a retryable error and we have attempts left
-      // Calculate delay and wait before retry
-      const delay = calculateRetryDelay(attempt, effectiveRetryConfig);
-      await awaitTimeout(delay);
-
-      // Continue to next iteration to retry
-    } catch (e) {
-      // If the inner function threw an error, it means network retries were exhausted.
-      // Don't retry at this level - propagate the error upward.
-      throw e;
-    }
-  }
-
-  // This should never be reached, but TypeScript needs it
-  throw new Error("Unexpected state in retryFetch");
-}
-
 export interface ChalkOnlineQueryRawData {
   field: string;
   value: any;
@@ -289,6 +274,7 @@ export class ChalkHTTPService {
     requestBody?: TRequestBody;
     responseBody?: TResponseBody;
     binaryResponseBody?: boolean;
+    onlineQuery?: boolean;
     retryConfig?: RetryConfig;
   }) {
     const makeRequest = async (
@@ -348,8 +334,9 @@ export class ChalkHTTPService {
       const effectiveRetryConfig =
         callArgs.retryConfig ?? opts.retryConfig ?? this.defaultRetryConfig;
 
-      try {
-        const result = await retryFetch(
+      let redirected = false;
+      const send = async (remaining?: number) => {
+        const result = await retryFetchNetworkErrors(
           this.fetchClient,
           urlJoin(callArgs.baseUrl, opts.path),
           {
@@ -357,15 +344,17 @@ export class ChalkHTTPService {
             headers,
             body: body as any,
             signal:
-              effectiveTimeout != null
-                ? AbortSignal.timeout(effectiveTimeout)
-                : undefined,
+              remaining != null ? AbortSignal.timeout(remaining) : undefined,
           },
-          this.maxNetworkRetries,
-          100,
-          effectiveRetryConfig
+          this.maxNetworkRetries
         );
         if (result.status < 200 || result.status >= 300) {
+          if (opts.onlineQuery && result.status === 503) {
+            redirected =
+              result.redirected ||
+              (!!result.url &&
+                new URL(result.url).host !== new URL(callArgs.baseUrl).host);
+          }
           const errorText = await result.text();
           throw new ChalkError(errorText, {
             httpStatus: result.status,
@@ -373,6 +362,15 @@ export class ChalkHTTPService {
           });
         }
 
+        return result;
+      };
+
+      try {
+        const direct = () =>
+          !redirected &&
+          !headers.has("X-Chalk-Branch-Id") &&
+          !!callArgs.credentials?.isDirectEngine(callArgs.baseUrl);
+        const result = await retryQuery(send, opts.onlineQuery ? 503 : undefined, direct, effectiveTimeout, effectiveRetryConfig);
         if (opts.binaryResponseBody) {
           return result.arrayBuffer() as any;
         } else {
@@ -477,7 +475,7 @@ export class ChalkHTTPService {
       planner_options?: { [index: string]: string | boolean | number };
     },
     responseBody: null! as ChalkOnlineQueryRawResponse,
-    retryConfig: DEFAULT_ONLINE_QUERY_RETRY_CONFIG,
+    onlineQuery: true,
   });
 
   public v1_query_feather = this.createEndpoint({
@@ -486,7 +484,7 @@ export class ChalkHTTPService {
     authKind: "required",
     requestBody: null! as ArrayBufferLike,
     binaryResponseBody: true,
-    retryConfig: DEFAULT_ONLINE_QUERY_RETRY_CONFIG,
+    onlineQuery: true,
   });
 
   public v1_upload_single = this.createEndpoint({

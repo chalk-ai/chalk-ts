@@ -21,6 +21,13 @@ export class CredentialsHolder {
     private http: ChalkHTTPService
   ) {}
 
+  isDirectEngine(endpoint: string): boolean {
+    const authority = (url: string) =>
+      new URL(url.includes("://") ? url : "https://" + url).host.toLowerCase();
+    const host = authority(endpoint);
+    return host !== "api.chalk.ai" && host !== authority(this.config.apiServer);
+  }
+
   async get(): Promise<ClientCredentials> {
     // Check if credentials exist and are still valid
     if (this.credentials != null && this.credentialsExpiresAt != null) {

@@ -3,10 +3,12 @@ import {
   ChannelCredentials,
   ClientOptions as GRPCClientOptions,
   ClientUnaryCall,
+  CallOptions,
   Metadata,
   ServiceError,
   status,
 } from "@grpc/grpc-js";
+import { retryQuery } from "./_http";
 import { ChalkError } from "../_errors";
 import { CredentialsHolder } from "./_credentials";
 import { QueryServiceClient } from "../gen/proto/chalk/engine/v1/query_server.pb";
@@ -28,7 +30,7 @@ import { ChalkRequestOptions } from "../_interface/_request";
 export type GRPCCall<Req, Resp> = (
   req: Req,
   metadata: Metadata,
-  // Callback hell to be fixed by this service
+  options: CallOptions,
   callback: (error: ServiceError | null, resp: Resp) => void
 ) => ClientUnaryCall;
 
@@ -56,6 +58,7 @@ export class ChalkGRPCService {
   private defaultTimeout: number | undefined;
   private additionalHeaders: ChalkHttpHeaders | undefined;
   private credentialsHolder: CredentialsHolder;
+  private direct: boolean;
   private queryClient: QueryServiceClient;
 
   constructor({
@@ -66,6 +69,10 @@ export class ChalkGRPCService {
     endpoint,
   }: ChalkGRRPCServiceArgs) {
     this.defaultTimeout = defaultTimeout;
+    this.direct =
+      credentialsHolder.isDirectEngine(endpoint) &&
+      clientOptions?.["grpc.enable_retries"] !== 0 &&
+      clientOptions?.["grpc.service_config"] == null;
     this.additionalHeaders = additionalHeaders;
     this.credentialsHolder = credentialsHolder;
     this.queryClient = this.queryClient = new QueryServiceClient(
@@ -88,7 +95,10 @@ export class ChalkGRPCService {
       metadata: Metadata,
       opts: ChalkRequestOptions | null | undefined
     ): Promise<Resp> => {
-      const makeCall = async (): Promise<Resp> => {
+      let hasBranch = false;
+      const send = async (remaining?: number): Promise<Resp> => {
+        const options =
+          remaining == null ? {} : { deadline: Date.now() + remaining };
         const credentials = await this.credentialsHolder.get();
 
         const fullMetadata = headersToMetadata({
@@ -98,31 +108,42 @@ export class ChalkGRPCService {
           ...this.additionalHeaders,
         });
 
-        const timeoutToUse = opts?.timeout ?? this.defaultTimeout;
-
-        if (timeoutToUse != null) {
-          fullMetadata.set("X-Chalk-Timeout", timeoutToUse.toString());
+        if (remaining != null) {
+          fullMetadata.set("X-Chalk-Timeout", remaining.toString());
         }
 
         fullMetadata.merge(metadata);
+        hasBranch = fullMetadata.get("x-chalk-branch-id").length > 0;
 
         return new Promise<Resp>((resolve, reject) => {
-          call(req, fullMetadata, (error: ServiceError | null, resp: Resp) => {
-            if (error != null) {
-              console.error(`[Chalk] ${error}`);
-              return reject(
-                new ChalkError(error.name, {
-                  httpStatus: error.code,
-                  httpStatusText: error.message,
-                })
-              );
-            }
+          call(
+            req,
+            fullMetadata,
+            options,
+            (error: ServiceError | null, resp: Resp) => {
+              if (error != null) {
+                return reject(
+                  new ChalkError(error.name, {
+                    httpStatus: error.code,
+                    httpStatusText: error.message,
+                  })
+                );
+              }
 
-            resolve(resp);
-          });
+              resolve(resp);
+            }
+          );
         });
       };
 
+      const makeCall = () =>
+        retryQuery(
+          send,
+          status.UNAVAILABLE,
+          () => this.direct && !hasBranch,
+          opts?.timeout ?? this.defaultTimeout,
+          opts?.retryConfig
+        );
       try {
         return await makeCall();
       } catch (e) {
