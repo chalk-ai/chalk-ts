@@ -140,9 +140,9 @@ export class ChalkGRPCService {
         retryQuery(
           send,
           status.UNAVAILABLE,
-          () =>
-            this.direct && !hasBranch && opts?.retryConfig?.maxRetries !== 0,
-          opts?.timeout ?? this.defaultTimeout
+          () => this.direct && !hasBranch,
+          opts?.timeout ?? this.defaultTimeout,
+          opts?.retryConfig
         );
       try {
         return await makeCall();

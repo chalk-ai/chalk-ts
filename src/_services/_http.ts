@@ -78,31 +78,46 @@ const wakeBackoff = resolveRetryConfig({
 
 export async function retryQuery<T>(
   call: (remaining?: number) => Promise<T>,
-  status: number,
+  status: number | undefined,
   direct: () => boolean,
-  timeout?: number
+  timeout?: number,
+  config?: RetryConfig
 ): Promise<T> {
   const deadline = timeout == null ? Infinity : Date.now() + timeout;
-  let stop: number | undefined;
+  const policy = resolveRetryConfig(config);
+  let stop = deadline;
   for (let attempt = 0; ; attempt++) {
     try {
       return await call(
         timeout == null ? undefined : Math.max(0, deadline - Date.now())
       );
     } catch (error) {
-      if (!isChalkError(error) || error.httpStatus !== status || !direct())
-        throw error;
-      const message =
-        status === 503 ? error.message : error.httpStatusText ?? "";
-      if (
-        !/scaling up from zero|upstream connect error|no healthy upstream/i.test(
+      if (!isChalkError(error) || error.httpStatus == null) throw error;
+      const grpc = status === 14;
+      const message = grpc ? error.httpStatusText ?? "" : error.message;
+      const wake =
+        error.httpStatus === status &&
+        /scaling up from zero|upstream connect error|no healthy upstream/i.test(
           message.slice(0, 512)
+        );
+      if (wake && !direct()) throw error;
+      if (wake && !config) {
+        stop = Math.min(stop, Date.now() + 60_000);
+      } else {
+        const allowed = grpc
+          ? wake
+          : policy.retryableStatusCodes.includes(error.httpStatus);
+        if (
+          (!config && status !== 503) ||
+          !allowed ||
+          attempt >= policy.maxRetries
         )
-      ) {
-        throw error;
+          throw error;
       }
-      stop ??= Math.min(deadline, Date.now() + 60_000);
-      const delay = calculateRetryDelay(attempt, wakeBackoff);
+      const delay = calculateRetryDelay(
+        attempt,
+        wake && !config ? wakeBackoff : policy
+      );
       if (Date.now() + delay >= stop) throw error;
       await awaitTimeout(delay);
       if (Date.now() >= stop) throw error;
@@ -200,70 +215,6 @@ async function retryFetchNetworkErrors(
   }
 
   throw lastError;
-}
-
-/**
- * Outer retry function that handles HTTP status code errors.
- * Retries based on retryConfig for specific status codes with exponential backoff + jitter.
- * Calls retryFetchNetworkErrors internally, which handles network-level retries.
- */
-async function retryFetch(
-  fetch: CustomFetchClient,
-  url: string,
-  options: RequestInit,
-  maxNetworkRetries: number,
-  backoff = 100,
-  retryConfig?: RetryConfig
-): Promise<Response> {
-  // If no retry config provided, just do network error retries (backwards compatible)
-  if (retryConfig === undefined) {
-    return await retryFetchNetworkErrors(fetch, url, options, maxNetworkRetries, backoff);
-  }
-
-  const effectiveRetryConfig = resolveRetryConfig(retryConfig);
-  const maxAttempts = effectiveRetryConfig.maxRetries + 1; // +1 for initial attempt
-
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    try {
-      // Call inner function which handles network errors
-      const response = await retryFetchNetworkErrors(fetch, url, options, maxNetworkRetries, backoff);
-
-      // Check if response has a retryable status code
-      if (
-        response.status >= 200 &&
-        response.status < 300
-      ) {
-        // Success - return immediately
-        return response;
-      }
-
-      // Check if this status code is retryable
-      const isRetryableStatus = effectiveRetryConfig.retryableStatusCodes.includes(
-        response.status
-      );
-
-      const isLastAttempt = attempt === maxAttempts - 1;
-
-      if (!isRetryableStatus || isLastAttempt) {
-        // Not retryable or last attempt - return the error response
-        return response;
-      }
-
-      // This is a retryable error and we have attempts left
-      // Calculate delay and wait before retry
-      const delay = calculateRetryDelay(attempt, effectiveRetryConfig);
-      await awaitTimeout(delay);
-
-      // Continue to next iteration to retry
-    } catch (e) {
-      // If the inner function threw an error, it means network retries were exhausted.
-      // Don't retry at this level - propagate the error upward.
-      throw e;
-    }
-  }
-
-  // This should never be reached, but TypeScript needs it
-  throw new Error("Unexpected state in retryFetch");
 }
 
 export interface ChalkOnlineQueryRawData {
@@ -385,7 +336,7 @@ export class ChalkHTTPService {
 
       let redirected = false;
       const send = async (remaining?: number) => {
-        const result = await retryFetch(
+        const result = await retryFetchNetworkErrors(
           this.fetchClient,
           urlJoin(callArgs.baseUrl, opts.path),
           {
@@ -395,9 +346,7 @@ export class ChalkHTTPService {
             signal:
               remaining != null ? AbortSignal.timeout(remaining) : undefined,
           },
-          this.maxNetworkRetries,
-          100,
-          effectiveRetryConfig
+          this.maxNetworkRetries
         );
         if (result.status < 200 || result.status >= 300) {
           if (opts.onlineQuery && result.status === 503) {
@@ -418,12 +367,10 @@ export class ChalkHTTPService {
 
       try {
         const direct = () =>
-          !!opts.onlineQuery &&
-          !effectiveRetryConfig &&
           !redirected &&
           !headers.has("X-Chalk-Branch-Id") &&
           !!callArgs.credentials?.isDirectEngine(callArgs.baseUrl);
-        const result = await retryQuery(send, 503, direct, effectiveTimeout);
+        const result = await retryQuery(send, opts.onlineQuery ? 503 : undefined, direct, effectiveTimeout, effectiveRetryConfig);
         if (opts.binaryResponseBody) {
           return result.arrayBuffer() as any;
         } else {
