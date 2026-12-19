@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file chalk/server/v1/stripe_billing.proto.
  */
 export const file_chalk_server_v1_stripe_billing: GenFile = /*@__PURE__*/
-  fileDesc("CiRjaGFsay9zZXJ2ZXIvdjEvc3RyaXBlX2JpbGxpbmcucHJvdG8SD2NoYWxrLnNlcnZlci52MSJyCg1QYXltZW50TWV0aG9kEgoKAmlkGAEgASgJEg0KBWJyYW5kGAIgASgJEg0KBWxhc3Q0GAMgASgJEhEKCWV4cF9tb250aBgEIAEoBRIQCghleHBfeWVhchgFIAEoBRISCgppc19kZWZhdWx0GAYgASgIIo0CCg1TdHJpcGVJbnZvaWNlEgoKAmlkGAEgASgJEg4KBm51bWJlchgCIAEoCRIUCgxhbW91bnRfY2VudHMYAyABKAMSDgoGc3RhdHVzGAQgASgJEi4KCmNyZWF0ZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKB3BhaWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESIAoSaG9zdGVkX2ludm9pY2VfdXJsGAcgASgJQgTYoScBEhUKB3BkZl91cmwYCCABKAlCBNihJwESEwoLZGVzY3JpcHRpb24YCSABKAlCCgoIX3BhaWRfYXQiRgoNQ3JlZGl0QmFsYW5jZRIZChFhdmFpbGFibGVfY3JlZGl0cxgBIAEoAxIaChJjcmVkaXRfcHJpY2VfY2VudHMYAiABKAMiXQoSQXV0b1JlY2hhcmdlQ29uZmlnEg8KB2VuYWJsZWQYASABKAgSGQoRdGhyZXNob2xkX2NyZWRpdHMYAiABKAMSGwoTcmVjaGFyZ2VfdG9fY3JlZGl0cxgDIAEoAyJvCgpTcGVuZExpbWl0EiIKFW1vbnRobHlfbGltaXRfY3JlZGl0cxgBIAEoA0gAiAEBEiMKG2N1cnJlbnRfbW9udGhfdXNhZ2VfY3JlZGl0cxgCIAEoA0IYChZfbW9udGhseV9saW1pdF9jcmVkaXRzIrADChJCaWxsaW5nUHJlZmVyZW5jZXMSGgoNYmlsbGluZ19lbWFpbBgBIAEoCUgAiAEBEhkKDGNvbXBhbnlfbmFtZRgCIAEoCUgBiAEBEiIKFWNvbXBhbnlfYWRkcmVzc19saW5lMRgDIAEoCUgCiAEBEiIKFWNvbXBhbnlfYWRkcmVzc19saW5lMhgEIAEoCUgDiAEBEhkKDGNvbXBhbnlfY2l0eRgFIAEoCUgEiAEBEhoKDWNvbXBhbnlfc3RhdGUYBiABKAlIBYgBARIgChNjb21wYW55X3Bvc3RhbF9jb2RlGAcgASgJSAaIAQESHAoPY29tcGFueV9jb3VudHJ5GAggASgJSAeIAQFCEAoOX2JpbGxpbmdfZW1haWxCDwoNX2NvbXBhbnlfbmFtZUIYChZfY29tcGFueV9hZGRyZXNzX2xpbmUxQhgKFl9jb21wYW55X2FkZHJlc3NfbGluZTJCDwoNX2NvbXBhbnlfY2l0eUIQCg5fY29tcGFueV9zdGF0ZUIWChRfY29tcGFueV9wb3N0YWxfY29kZUISChBfY29tcGFueV9jb3VudHJ5IhsKGUdldEJpbGxpbmdPdmVydmlld1JlcXVlc3Qi/AEKGkdldEJpbGxpbmdPdmVydmlld1Jlc3BvbnNlEjYKDmNyZWRpdF9iYWxhbmNlGAEgASgLMh4uY2hhbGsuc2VydmVyLnYxLkNyZWRpdEJhbGFuY2USOgoNYXV0b19yZWNoYXJnZRgCIAEoCzIjLmNoYWxrLnNlcnZlci52MS5BdXRvUmVjaGFyZ2VDb25maWcSMAoLc3BlbmRfbGltaXQYAyABKAsyGy5jaGFsay5zZXJ2ZXIudjEuU3BlbmRMaW1pdBIaChJoYXNfcGF5bWVudF9tZXRob2QYBCABKAgSHAoUc3Vic2NyaXB0aW9uX3BsYW5faWQYBSABKAkiGgoYR2V0UGF5bWVudE1ldGhvZHNSZXF1ZXN0IlQKGUdldFBheW1lbnRNZXRob2RzUmVzcG9uc2USNwoPcGF5bWVudF9tZXRob2RzGAEgAygLMh4uY2hhbGsuc2VydmVyLnYxLlBheW1lbnRNZXRob2QiGgoYQ3JlYXRlU2V0dXBJbnRlbnRSZXF1ZXN0IjgKGUNyZWF0ZVNldHVwSW50ZW50UmVzcG9uc2USGwoNY2xpZW50X3NlY3JldBgBIAEoCUIE2KEnASI7Ch5TZXREZWZhdWx0UGF5bWVudE1ldGhvZFJlcXVlc3QSGQoRcGF5bWVudF9tZXRob2RfaWQYASABKAkiIQofU2V0RGVmYXVsdFBheW1lbnRNZXRob2RSZXNwb25zZSI3ChpEZWxldGVQYXltZW50TWV0aG9kUmVxdWVzdBIZChFwYXltZW50X21ldGhvZF9pZBgBIAEoCSIdChtEZWxldGVQYXltZW50TWV0aG9kUmVzcG9uc2UiaAoYR2V0QmlsbGluZ0hpc3RvcnlSZXF1ZXN0EhIKBWxpbWl0GAEgASgFSACIAQESGwoOc3RhcnRpbmdfYWZ0ZXIYAiABKAlIAYgBAUIICgZfbGltaXRCEQoPX3N0YXJ0aW5nX2FmdGVyIl8KGUdldEJpbGxpbmdIaXN0b3J5UmVzcG9uc2USMAoIaW52b2ljZXMYASADKAsyHi5jaGFsay5zZXJ2ZXIudjEuU3RyaXBlSW52b2ljZRIQCghoYXNfbW9yZRgCIAEoCCIuChZQdXJjaGFzZUNyZWRpdHNSZXF1ZXN0EhQKDGFtb3VudF9jZW50cxgBIAEoAyJGChdQdXJjaGFzZUNyZWRpdHNSZXNwb25zZRISCgppbnZvaWNlX2lkGAEgASgJEhcKD2NyZWRpdHNfZ3JhbnRlZBgCIAEoAyJQChlVcGRhdGVBdXRvUmVjaGFyZ2VSZXF1ZXN0EjMKBmNvbmZpZxgBIAEoCzIjLmNoYWxrLnNlcnZlci52MS5BdXRvUmVjaGFyZ2VDb25maWciHAoaVXBkYXRlQXV0b1JlY2hhcmdlUmVzcG9uc2UiVwoXVXBkYXRlU3BlbmRMaW1pdFJlcXVlc3QSIgoVbW9udGhseV9saW1pdF9jcmVkaXRzGAEgASgDSACIAQFCGAoWX21vbnRobHlfbGltaXRfY3JlZGl0cyIaChhVcGRhdGVTcGVuZExpbWl0UmVzcG9uc2UiHgocR2V0QmlsbGluZ1ByZWZlcmVuY2VzUmVxdWVzdCJZCh1HZXRCaWxsaW5nUHJlZmVyZW5jZXNSZXNwb25zZRI4CgtwcmVmZXJlbmNlcxgBIAEoCzIjLmNoYWxrLnNlcnZlci52MS5CaWxsaW5nUHJlZmVyZW5jZXMiWwofVXBkYXRlQmlsbGluZ1ByZWZlcmVuY2VzUmVxdWVzdBI4CgtwcmVmZXJlbmNlcxgBIAEoCzIjLmNoYWxrLnNlcnZlci52MS5CaWxsaW5nUHJlZmVyZW5jZXMiIgogVXBkYXRlQmlsbGluZ1ByZWZlcmVuY2VzUmVzcG9uc2UiEwoRQ2FuY2VsUGxhblJlcXVlc3QiFAoSQ2FuY2VsUGxhblJlc3BvbnNlMpELChRTdHJpcGVCaWxsaW5nU2VydmljZRJ1ChJHZXRCaWxsaW5nT3ZlcnZpZXcSKi5jaGFsay5zZXJ2ZXIudjEuR2V0QmlsbGluZ092ZXJ2aWV3UmVxdWVzdBorLmNoYWxrLnNlcnZlci52MS5HZXRCaWxsaW5nT3ZlcnZpZXdSZXNwb25zZSIGkAIBgH0cEnIKEUdldFBheW1lbnRNZXRob2RzEikuY2hhbGsuc2VydmVyLnYxLkdldFBheW1lbnRNZXRob2RzUmVxdWVzdBoqLmNoYWxrLnNlcnZlci52MS5HZXRQYXltZW50TWV0aG9kc1Jlc3BvbnNlIgaQAgGAfRwSbwoRQ3JlYXRlU2V0dXBJbnRlbnQSKS5jaGFsay5zZXJ2ZXIudjEuQ3JlYXRlU2V0dXBJbnRlbnRSZXF1ZXN0GiouY2hhbGsuc2VydmVyLnYxLkNyZWF0ZVNldHVwSW50ZW50UmVzcG9uc2UiA4B9IxKBAQoXU2V0RGVmYXVsdFBheW1lbnRNZXRob2QSLy5jaGFsay5zZXJ2ZXIudjEuU2V0RGVmYXVsdFBheW1lbnRNZXRob2RSZXF1ZXN0GjAuY2hhbGsuc2VydmVyLnYxLlNldERlZmF1bHRQYXltZW50TWV0aG9kUmVzcG9uc2UiA4B9IxJ1ChNEZWxldGVQYXltZW50TWV0aG9kEisuY2hhbGsuc2VydmVyLnYxLkRlbGV0ZVBheW1lbnRNZXRob2RSZXF1ZXN0GiwuY2hhbGsuc2VydmVyLnYxLkRlbGV0ZVBheW1lbnRNZXRob2RSZXNwb25zZSIDgH0jEnIKEUdldEJpbGxpbmdIaXN0b3J5EikuY2hhbGsuc2VydmVyLnYxLkdldEJpbGxpbmdIaXN0b3J5UmVxdWVzdBoqLmNoYWxrLnNlcnZlci52MS5HZXRCaWxsaW5nSGlzdG9yeVJlc3BvbnNlIgaQAgGAfRwSaQoPUHVyY2hhc2VDcmVkaXRzEicuY2hhbGsuc2VydmVyLnYxLlB1cmNoYXNlQ3JlZGl0c1JlcXVlc3QaKC5jaGFsay5zZXJ2ZXIudjEuUHVyY2hhc2VDcmVkaXRzUmVzcG9uc2UiA4B9IxJyChJVcGRhdGVBdXRvUmVjaGFyZ2USKi5jaGFsay5zZXJ2ZXIudjEuVXBkYXRlQXV0b1JlY2hhcmdlUmVxdWVzdBorLmNoYWxrLnNlcnZlci52MS5VcGRhdGVBdXRvUmVjaGFyZ2VSZXNwb25zZSIDgH0jEmwKEFVwZGF0ZVNwZW5kTGltaXQSKC5jaGFsay5zZXJ2ZXIudjEuVXBkYXRlU3BlbmRMaW1pdFJlcXVlc3QaKS5jaGFsay5zZXJ2ZXIudjEuVXBkYXRlU3BlbmRMaW1pdFJlc3BvbnNlIgOAfSMSfgoVR2V0QmlsbGluZ1ByZWZlcmVuY2VzEi0uY2hhbGsuc2VydmVyLnYxLkdldEJpbGxpbmdQcmVmZXJlbmNlc1JlcXVlc3QaLi5jaGFsay5zZXJ2ZXIudjEuR2V0QmlsbGluZ1ByZWZlcmVuY2VzUmVzcG9uc2UiBpACAYB9HBKEAQoYVXBkYXRlQmlsbGluZ1ByZWZlcmVuY2VzEjAuY2hhbGsuc2VydmVyLnYxLlVwZGF0ZUJpbGxpbmdQcmVmZXJlbmNlc1JlcXVlc3QaMS5jaGFsay5zZXJ2ZXIudjEuVXBkYXRlQmlsbGluZ1ByZWZlcmVuY2VzUmVzcG9uc2UiA4B9IxJaCgpDYW5jZWxQbGFuEiIuY2hhbGsuc2VydmVyLnYxLkNhbmNlbFBsYW5SZXF1ZXN0GiMuY2hhbGsuc2VydmVyLnYxLkNhbmNlbFBsYW5SZXNwb25zZSIDgH0jQhRaEnNlcnZlci92MTtzZXJ2ZXJ2MWIGcHJvdG8z", [file_chalk_auth_v1_permissions, file_chalk_utils_v1_sensitive, file_google_protobuf_timestamp]);
+  fileDesc("CiRjaGFsay9zZXJ2ZXIvdjEvc3RyaXBlX2JpbGxpbmcucHJvdG8SD2NoYWxrLnNlcnZlci52MSJyCg1QYXltZW50TWV0aG9kEgoKAmlkGAEgASgJEg0KBWJyYW5kGAIgASgJEg0KBWxhc3Q0GAMgASgJEhEKCWV4cF9tb250aBgEIAEoBRIQCghleHBfeWVhchgFIAEoBRISCgppc19kZWZhdWx0GAYgASgIIo0CCg1TdHJpcGVJbnZvaWNlEgoKAmlkGAEgASgJEg4KBm51bWJlchgCIAEoCRIUCgxhbW91bnRfY2VudHMYAyABKAMSDgoGc3RhdHVzGAQgASgJEi4KCmNyZWF0ZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKB3BhaWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESIAoSaG9zdGVkX2ludm9pY2VfdXJsGAcgASgJQgTYoScBEhUKB3BkZl91cmwYCCABKAlCBNihJwESEwoLZGVzY3JpcHRpb24YCSABKAlCCgoIX3BhaWRfYXQiRgoNQ3JlZGl0QmFsYW5jZRIZChFhdmFpbGFibGVfY3JlZGl0cxgBIAEoAxIaChJjcmVkaXRfcHJpY2VfY2VudHMYAiABKAMiXQoSQXV0b1JlY2hhcmdlQ29uZmlnEg8KB2VuYWJsZWQYASABKAgSGQoRdGhyZXNob2xkX2NyZWRpdHMYAiABKAMSGwoTcmVjaGFyZ2VfdG9fY3JlZGl0cxgDIAEoAyJvCgpTcGVuZExpbWl0EiIKFW1vbnRobHlfbGltaXRfY3JlZGl0cxgBIAEoA0gAiAEBEiMKG2N1cnJlbnRfbW9udGhfdXNhZ2VfY3JlZGl0cxgCIAEoA0IYChZfbW9udGhseV9saW1pdF9jcmVkaXRzIrADChJCaWxsaW5nUHJlZmVyZW5jZXMSGgoNYmlsbGluZ19lbWFpbBgBIAEoCUgAiAEBEhkKDGNvbXBhbnlfbmFtZRgCIAEoCUgBiAEBEiIKFWNvbXBhbnlfYWRkcmVzc19saW5lMRgDIAEoCUgCiAEBEiIKFWNvbXBhbnlfYWRkcmVzc19saW5lMhgEIAEoCUgDiAEBEhkKDGNvbXBhbnlfY2l0eRgFIAEoCUgEiAEBEhoKDWNvbXBhbnlfc3RhdGUYBiABKAlIBYgBARIgChNjb21wYW55X3Bvc3RhbF9jb2RlGAcgASgJSAaIAQESHAoPY29tcGFueV9jb3VudHJ5GAggASgJSAeIAQFCEAoOX2JpbGxpbmdfZW1haWxCDwoNX2NvbXBhbnlfbmFtZUIYChZfY29tcGFueV9hZGRyZXNzX2xpbmUxQhgKFl9jb21wYW55X2FkZHJlc3NfbGluZTJCDwoNX2NvbXBhbnlfY2l0eUIQCg5fY29tcGFueV9zdGF0ZUIWChRfY29tcGFueV9wb3N0YWxfY29kZUISChBfY29tcGFueV9jb3VudHJ5IhsKGUdldEJpbGxpbmdPdmVydmlld1JlcXVlc3Qi/AEKGkdldEJpbGxpbmdPdmVydmlld1Jlc3BvbnNlEjYKDmNyZWRpdF9iYWxhbmNlGAEgASgLMh4uY2hhbGsuc2VydmVyLnYxLkNyZWRpdEJhbGFuY2USOgoNYXV0b19yZWNoYXJnZRgCIAEoCzIjLmNoYWxrLnNlcnZlci52MS5BdXRvUmVjaGFyZ2VDb25maWcSMAoLc3BlbmRfbGltaXQYAyABKAsyGy5jaGFsay5zZXJ2ZXIudjEuU3BlbmRMaW1pdBIaChJoYXNfcGF5bWVudF9tZXRob2QYBCABKAgSHAoUc3Vic2NyaXB0aW9uX3BsYW5faWQYBSABKAkiGgoYR2V0UGF5bWVudE1ldGhvZHNSZXF1ZXN0IlQKGUdldFBheW1lbnRNZXRob2RzUmVzcG9uc2USNwoPcGF5bWVudF9tZXRob2RzGAEgAygLMh4uY2hhbGsuc2VydmVyLnYxLlBheW1lbnRNZXRob2QiGgoYQ3JlYXRlU2V0dXBJbnRlbnRSZXF1ZXN0IjgKGUNyZWF0ZVNldHVwSW50ZW50UmVzcG9uc2USGwoNY2xpZW50X3NlY3JldBgBIAEoCUIE2KEnASI1ChpDb21wbGV0ZVNldHVwSW50ZW50UmVxdWVzdBIXCg9zZXR1cF9pbnRlbnRfaWQYASABKAkiHQobQ29tcGxldGVTZXR1cEludGVudFJlc3BvbnNlIjsKHlNldERlZmF1bHRQYXltZW50TWV0aG9kUmVxdWVzdBIZChFwYXltZW50X21ldGhvZF9pZBgBIAEoCSIhCh9TZXREZWZhdWx0UGF5bWVudE1ldGhvZFJlc3BvbnNlIjcKGkRlbGV0ZVBheW1lbnRNZXRob2RSZXF1ZXN0EhkKEXBheW1lbnRfbWV0aG9kX2lkGAEgASgJIh0KG0RlbGV0ZVBheW1lbnRNZXRob2RSZXNwb25zZSJoChhHZXRCaWxsaW5nSGlzdG9yeVJlcXVlc3QSEgoFbGltaXQYASABKAVIAIgBARIbCg5zdGFydGluZ19hZnRlchgCIAEoCUgBiAEBQggKBl9saW1pdEIRCg9fc3RhcnRpbmdfYWZ0ZXIiXwoZR2V0QmlsbGluZ0hpc3RvcnlSZXNwb25zZRIwCghpbnZvaWNlcxgBIAMoCzIeLmNoYWxrLnNlcnZlci52MS5TdHJpcGVJbnZvaWNlEhAKCGhhc19tb3JlGAIgASgIIi4KFlB1cmNoYXNlQ3JlZGl0c1JlcXVlc3QSFAoMYW1vdW50X2NlbnRzGAEgASgDIkYKF1B1cmNoYXNlQ3JlZGl0c1Jlc3BvbnNlEhIKCmludm9pY2VfaWQYASABKAkSFwoPY3JlZGl0c19ncmFudGVkGAIgASgDIlAKGVVwZGF0ZUF1dG9SZWNoYXJnZVJlcXVlc3QSMwoGY29uZmlnGAEgASgLMiMuY2hhbGsuc2VydmVyLnYxLkF1dG9SZWNoYXJnZUNvbmZpZyIcChpVcGRhdGVBdXRvUmVjaGFyZ2VSZXNwb25zZSJXChdVcGRhdGVTcGVuZExpbWl0UmVxdWVzdBIiChVtb250aGx5X2xpbWl0X2NyZWRpdHMYASABKANIAIgBAUIYChZfbW9udGhseV9saW1pdF9jcmVkaXRzIhoKGFVwZGF0ZVNwZW5kTGltaXRSZXNwb25zZSIeChxHZXRCaWxsaW5nUHJlZmVyZW5jZXNSZXF1ZXN0IlkKHUdldEJpbGxpbmdQcmVmZXJlbmNlc1Jlc3BvbnNlEjgKC3ByZWZlcmVuY2VzGAEgASgLMiMuY2hhbGsuc2VydmVyLnYxLkJpbGxpbmdQcmVmZXJlbmNlcyJbCh9VcGRhdGVCaWxsaW5nUHJlZmVyZW5jZXNSZXF1ZXN0EjgKC3ByZWZlcmVuY2VzGAEgASgLMiMuY2hhbGsuc2VydmVyLnYxLkJpbGxpbmdQcmVmZXJlbmNlcyIiCiBVcGRhdGVCaWxsaW5nUHJlZmVyZW5jZXNSZXNwb25zZSITChFDYW5jZWxQbGFuUmVxdWVzdCIUChJDYW5jZWxQbGFuUmVzcG9uc2UyiAwKFFN0cmlwZUJpbGxpbmdTZXJ2aWNlEnUKEkdldEJpbGxpbmdPdmVydmlldxIqLmNoYWxrLnNlcnZlci52MS5HZXRCaWxsaW5nT3ZlcnZpZXdSZXF1ZXN0GisuY2hhbGsuc2VydmVyLnYxLkdldEJpbGxpbmdPdmVydmlld1Jlc3BvbnNlIgaQAgGAfRwScgoRR2V0UGF5bWVudE1ldGhvZHMSKS5jaGFsay5zZXJ2ZXIudjEuR2V0UGF5bWVudE1ldGhvZHNSZXF1ZXN0GiouY2hhbGsuc2VydmVyLnYxLkdldFBheW1lbnRNZXRob2RzUmVzcG9uc2UiBpACAYB9HBJvChFDcmVhdGVTZXR1cEludGVudBIpLmNoYWxrLnNlcnZlci52MS5DcmVhdGVTZXR1cEludGVudFJlcXVlc3QaKi5jaGFsay5zZXJ2ZXIudjEuQ3JlYXRlU2V0dXBJbnRlbnRSZXNwb25zZSIDgH0jEnUKE0NvbXBsZXRlU2V0dXBJbnRlbnQSKy5jaGFsay5zZXJ2ZXIudjEuQ29tcGxldGVTZXR1cEludGVudFJlcXVlc3QaLC5jaGFsay5zZXJ2ZXIudjEuQ29tcGxldGVTZXR1cEludGVudFJlc3BvbnNlIgOAfSMSgQEKF1NldERlZmF1bHRQYXltZW50TWV0aG9kEi8uY2hhbGsuc2VydmVyLnYxLlNldERlZmF1bHRQYXltZW50TWV0aG9kUmVxdWVzdBowLmNoYWxrLnNlcnZlci52MS5TZXREZWZhdWx0UGF5bWVudE1ldGhvZFJlc3BvbnNlIgOAfSMSdQoTRGVsZXRlUGF5bWVudE1ldGhvZBIrLmNoYWxrLnNlcnZlci52MS5EZWxldGVQYXltZW50TWV0aG9kUmVxdWVzdBosLmNoYWxrLnNlcnZlci52MS5EZWxldGVQYXltZW50TWV0aG9kUmVzcG9uc2UiA4B9IxJyChFHZXRCaWxsaW5nSGlzdG9yeRIpLmNoYWxrLnNlcnZlci52MS5HZXRCaWxsaW5nSGlzdG9yeVJlcXVlc3QaKi5jaGFsay5zZXJ2ZXIudjEuR2V0QmlsbGluZ0hpc3RvcnlSZXNwb25zZSIGkAIBgH0cEmkKD1B1cmNoYXNlQ3JlZGl0cxInLmNoYWxrLnNlcnZlci52MS5QdXJjaGFzZUNyZWRpdHNSZXF1ZXN0GiguY2hhbGsuc2VydmVyLnYxLlB1cmNoYXNlQ3JlZGl0c1Jlc3BvbnNlIgOAfSMScgoSVXBkYXRlQXV0b1JlY2hhcmdlEiouY2hhbGsuc2VydmVyLnYxLlVwZGF0ZUF1dG9SZWNoYXJnZVJlcXVlc3QaKy5jaGFsay5zZXJ2ZXIudjEuVXBkYXRlQXV0b1JlY2hhcmdlUmVzcG9uc2UiA4B9IxJsChBVcGRhdGVTcGVuZExpbWl0EiguY2hhbGsuc2VydmVyLnYxLlVwZGF0ZVNwZW5kTGltaXRSZXF1ZXN0GikuY2hhbGsuc2VydmVyLnYxLlVwZGF0ZVNwZW5kTGltaXRSZXNwb25zZSIDgH0jEn4KFUdldEJpbGxpbmdQcmVmZXJlbmNlcxItLmNoYWxrLnNlcnZlci52MS5HZXRCaWxsaW5nUHJlZmVyZW5jZXNSZXF1ZXN0Gi4uY2hhbGsuc2VydmVyLnYxLkdldEJpbGxpbmdQcmVmZXJlbmNlc1Jlc3BvbnNlIgaQAgGAfRwShAEKGFVwZGF0ZUJpbGxpbmdQcmVmZXJlbmNlcxIwLmNoYWxrLnNlcnZlci52MS5VcGRhdGVCaWxsaW5nUHJlZmVyZW5jZXNSZXF1ZXN0GjEuY2hhbGsuc2VydmVyLnYxLlVwZGF0ZUJpbGxpbmdQcmVmZXJlbmNlc1Jlc3BvbnNlIgOAfSMSWgoKQ2FuY2VsUGxhbhIiLmNoYWxrLnNlcnZlci52MS5DYW5jZWxQbGFuUmVxdWVzdBojLmNoYWxrLnNlcnZlci52MS5DYW5jZWxQbGFuUmVzcG9uc2UiA4B9I0IUWhJzZXJ2ZXIvdjE7c2VydmVydjFiBnByb3RvMw", [file_chalk_auth_v1_permissions, file_chalk_utils_v1_sensitive, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message chalk.server.v1.PaymentMethod
@@ -349,6 +349,36 @@ export const CreateSetupIntentResponseSchema: GenMessage<CreateSetupIntentRespon
   messageDesc(file_chalk_server_v1_stripe_billing, 11);
 
 /**
+ * @generated from message chalk.server.v1.CompleteSetupIntentRequest
+ */
+export type CompleteSetupIntentRequest = Message<"chalk.server.v1.CompleteSetupIntentRequest"> & {
+  /**
+   * @generated from field: string setup_intent_id = 1;
+   */
+  setupIntentId: string;
+};
+
+/**
+ * Describes the message chalk.server.v1.CompleteSetupIntentRequest.
+ * Use `create(CompleteSetupIntentRequestSchema)` to create a new message.
+ */
+export const CompleteSetupIntentRequestSchema: GenMessage<CompleteSetupIntentRequest> = /*@__PURE__*/
+  messageDesc(file_chalk_server_v1_stripe_billing, 12);
+
+/**
+ * @generated from message chalk.server.v1.CompleteSetupIntentResponse
+ */
+export type CompleteSetupIntentResponse = Message<"chalk.server.v1.CompleteSetupIntentResponse"> & {
+};
+
+/**
+ * Describes the message chalk.server.v1.CompleteSetupIntentResponse.
+ * Use `create(CompleteSetupIntentResponseSchema)` to create a new message.
+ */
+export const CompleteSetupIntentResponseSchema: GenMessage<CompleteSetupIntentResponse> = /*@__PURE__*/
+  messageDesc(file_chalk_server_v1_stripe_billing, 13);
+
+/**
  * @generated from message chalk.server.v1.SetDefaultPaymentMethodRequest
  */
 export type SetDefaultPaymentMethodRequest = Message<"chalk.server.v1.SetDefaultPaymentMethodRequest"> & {
@@ -363,7 +393,7 @@ export type SetDefaultPaymentMethodRequest = Message<"chalk.server.v1.SetDefault
  * Use `create(SetDefaultPaymentMethodRequestSchema)` to create a new message.
  */
 export const SetDefaultPaymentMethodRequestSchema: GenMessage<SetDefaultPaymentMethodRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 12);
+  messageDesc(file_chalk_server_v1_stripe_billing, 14);
 
 /**
  * @generated from message chalk.server.v1.SetDefaultPaymentMethodResponse
@@ -376,7 +406,7 @@ export type SetDefaultPaymentMethodResponse = Message<"chalk.server.v1.SetDefaul
  * Use `create(SetDefaultPaymentMethodResponseSchema)` to create a new message.
  */
 export const SetDefaultPaymentMethodResponseSchema: GenMessage<SetDefaultPaymentMethodResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 13);
+  messageDesc(file_chalk_server_v1_stripe_billing, 15);
 
 /**
  * @generated from message chalk.server.v1.DeletePaymentMethodRequest
@@ -393,7 +423,7 @@ export type DeletePaymentMethodRequest = Message<"chalk.server.v1.DeletePaymentM
  * Use `create(DeletePaymentMethodRequestSchema)` to create a new message.
  */
 export const DeletePaymentMethodRequestSchema: GenMessage<DeletePaymentMethodRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 14);
+  messageDesc(file_chalk_server_v1_stripe_billing, 16);
 
 /**
  * @generated from message chalk.server.v1.DeletePaymentMethodResponse
@@ -406,7 +436,7 @@ export type DeletePaymentMethodResponse = Message<"chalk.server.v1.DeletePayment
  * Use `create(DeletePaymentMethodResponseSchema)` to create a new message.
  */
 export const DeletePaymentMethodResponseSchema: GenMessage<DeletePaymentMethodResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 15);
+  messageDesc(file_chalk_server_v1_stripe_billing, 17);
 
 /**
  * @generated from message chalk.server.v1.GetBillingHistoryRequest
@@ -428,7 +458,7 @@ export type GetBillingHistoryRequest = Message<"chalk.server.v1.GetBillingHistor
  * Use `create(GetBillingHistoryRequestSchema)` to create a new message.
  */
 export const GetBillingHistoryRequestSchema: GenMessage<GetBillingHistoryRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 16);
+  messageDesc(file_chalk_server_v1_stripe_billing, 18);
 
 /**
  * @generated from message chalk.server.v1.GetBillingHistoryResponse
@@ -450,7 +480,7 @@ export type GetBillingHistoryResponse = Message<"chalk.server.v1.GetBillingHisto
  * Use `create(GetBillingHistoryResponseSchema)` to create a new message.
  */
 export const GetBillingHistoryResponseSchema: GenMessage<GetBillingHistoryResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 17);
+  messageDesc(file_chalk_server_v1_stripe_billing, 19);
 
 /**
  * @generated from message chalk.server.v1.PurchaseCreditsRequest
@@ -467,7 +497,7 @@ export type PurchaseCreditsRequest = Message<"chalk.server.v1.PurchaseCreditsReq
  * Use `create(PurchaseCreditsRequestSchema)` to create a new message.
  */
 export const PurchaseCreditsRequestSchema: GenMessage<PurchaseCreditsRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 18);
+  messageDesc(file_chalk_server_v1_stripe_billing, 20);
 
 /**
  * @generated from message chalk.server.v1.PurchaseCreditsResponse
@@ -489,7 +519,7 @@ export type PurchaseCreditsResponse = Message<"chalk.server.v1.PurchaseCreditsRe
  * Use `create(PurchaseCreditsResponseSchema)` to create a new message.
  */
 export const PurchaseCreditsResponseSchema: GenMessage<PurchaseCreditsResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 19);
+  messageDesc(file_chalk_server_v1_stripe_billing, 21);
 
 /**
  * @generated from message chalk.server.v1.UpdateAutoRechargeRequest
@@ -506,7 +536,7 @@ export type UpdateAutoRechargeRequest = Message<"chalk.server.v1.UpdateAutoRecha
  * Use `create(UpdateAutoRechargeRequestSchema)` to create a new message.
  */
 export const UpdateAutoRechargeRequestSchema: GenMessage<UpdateAutoRechargeRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 20);
+  messageDesc(file_chalk_server_v1_stripe_billing, 22);
 
 /**
  * @generated from message chalk.server.v1.UpdateAutoRechargeResponse
@@ -519,7 +549,7 @@ export type UpdateAutoRechargeResponse = Message<"chalk.server.v1.UpdateAutoRech
  * Use `create(UpdateAutoRechargeResponseSchema)` to create a new message.
  */
 export const UpdateAutoRechargeResponseSchema: GenMessage<UpdateAutoRechargeResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 21);
+  messageDesc(file_chalk_server_v1_stripe_billing, 23);
 
 /**
  * @generated from message chalk.server.v1.UpdateSpendLimitRequest
@@ -536,7 +566,7 @@ export type UpdateSpendLimitRequest = Message<"chalk.server.v1.UpdateSpendLimitR
  * Use `create(UpdateSpendLimitRequestSchema)` to create a new message.
  */
 export const UpdateSpendLimitRequestSchema: GenMessage<UpdateSpendLimitRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 22);
+  messageDesc(file_chalk_server_v1_stripe_billing, 24);
 
 /**
  * @generated from message chalk.server.v1.UpdateSpendLimitResponse
@@ -549,7 +579,7 @@ export type UpdateSpendLimitResponse = Message<"chalk.server.v1.UpdateSpendLimit
  * Use `create(UpdateSpendLimitResponseSchema)` to create a new message.
  */
 export const UpdateSpendLimitResponseSchema: GenMessage<UpdateSpendLimitResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 23);
+  messageDesc(file_chalk_server_v1_stripe_billing, 25);
 
 /**
  * @generated from message chalk.server.v1.GetBillingPreferencesRequest
@@ -562,7 +592,7 @@ export type GetBillingPreferencesRequest = Message<"chalk.server.v1.GetBillingPr
  * Use `create(GetBillingPreferencesRequestSchema)` to create a new message.
  */
 export const GetBillingPreferencesRequestSchema: GenMessage<GetBillingPreferencesRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 24);
+  messageDesc(file_chalk_server_v1_stripe_billing, 26);
 
 /**
  * @generated from message chalk.server.v1.GetBillingPreferencesResponse
@@ -579,7 +609,7 @@ export type GetBillingPreferencesResponse = Message<"chalk.server.v1.GetBillingP
  * Use `create(GetBillingPreferencesResponseSchema)` to create a new message.
  */
 export const GetBillingPreferencesResponseSchema: GenMessage<GetBillingPreferencesResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 25);
+  messageDesc(file_chalk_server_v1_stripe_billing, 27);
 
 /**
  * @generated from message chalk.server.v1.UpdateBillingPreferencesRequest
@@ -596,7 +626,7 @@ export type UpdateBillingPreferencesRequest = Message<"chalk.server.v1.UpdateBil
  * Use `create(UpdateBillingPreferencesRequestSchema)` to create a new message.
  */
 export const UpdateBillingPreferencesRequestSchema: GenMessage<UpdateBillingPreferencesRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 26);
+  messageDesc(file_chalk_server_v1_stripe_billing, 28);
 
 /**
  * @generated from message chalk.server.v1.UpdateBillingPreferencesResponse
@@ -609,7 +639,7 @@ export type UpdateBillingPreferencesResponse = Message<"chalk.server.v1.UpdateBi
  * Use `create(UpdateBillingPreferencesResponseSchema)` to create a new message.
  */
 export const UpdateBillingPreferencesResponseSchema: GenMessage<UpdateBillingPreferencesResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 27);
+  messageDesc(file_chalk_server_v1_stripe_billing, 29);
 
 /**
  * @generated from message chalk.server.v1.CancelPlanRequest
@@ -622,7 +652,7 @@ export type CancelPlanRequest = Message<"chalk.server.v1.CancelPlanRequest"> & {
  * Use `create(CancelPlanRequestSchema)` to create a new message.
  */
 export const CancelPlanRequestSchema: GenMessage<CancelPlanRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 28);
+  messageDesc(file_chalk_server_v1_stripe_billing, 30);
 
 /**
  * @generated from message chalk.server.v1.CancelPlanResponse
@@ -635,7 +665,7 @@ export type CancelPlanResponse = Message<"chalk.server.v1.CancelPlanResponse"> &
  * Use `create(CancelPlanResponseSchema)` to create a new message.
  */
 export const CancelPlanResponseSchema: GenMessage<CancelPlanResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_stripe_billing, 29);
+  messageDesc(file_chalk_server_v1_stripe_billing, 31);
 
 /**
  * @generated from service chalk.server.v1.StripeBillingService
@@ -664,6 +694,17 @@ export const StripeBillingService: GenService<{
     methodKind: "unary";
     input: typeof CreateSetupIntentRequestSchema;
     output: typeof CreateSetupIntentResponseSchema;
+  },
+  /**
+   * Call after Stripe.js confirms setup. Verifies the card belongs to the Team
+   * and sets it as the invoice default if there is none.
+   *
+   * @generated from rpc chalk.server.v1.StripeBillingService.CompleteSetupIntent
+   */
+  completeSetupIntent: {
+    methodKind: "unary";
+    input: typeof CompleteSetupIntentRequestSchema;
+    output: typeof CompleteSetupIntentResponseSchema;
   },
   /**
    * @generated from rpc chalk.server.v1.StripeBillingService.SetDefaultPaymentMethod

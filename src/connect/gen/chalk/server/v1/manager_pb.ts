@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file chalk/server/v1/manager.proto.
  */
 export const file_chalk_server_v1_manager: GenFile = /*@__PURE__*/
-  fileDesc("Ch1jaGFsay9zZXJ2ZXIvdjEvbWFuYWdlci5wcm90bxIPY2hhbGsuc2VydmVyLnYxIjkKHUdldENsdXN0ZXJFbnZpcm9ubWVudHNSZXF1ZXN0EhQKDGNsdXN0ZXJfbmFtZRgBIAEoCToCGAEiPQoeR2V0Q2x1c3RlckVudmlyb25tZW50c1Jlc3BvbnNlEhcKD2Vudmlyb25tZW50X2lkcxgBIAMoCToCGAEibAofVGVsZW1ldHJ5VGltZXNjYWxlS3ViZVNlY3JldFJlZhIWCg5lbnZpcm9ubWVudF9pZBgBIAEoCRIYChBrdWJlX3NlY3JldF9uYW1lGAIgASgJEhcKD2t1YmVfc2VjcmV0X2tleRgDIAEoCSJkCitMaXN0VGVsZW1ldHJ5VGltZXNjYWxlS3ViZVNlY3JldFJlZnNSZXF1ZXN0EhQKDGNsdXN0ZXJfbmFtZRgBIAEoCRIfChd0ZWxlbWV0cnlfZGVwbG95bWVudF9pZBgCIAEoCSJ1CixMaXN0VGVsZW1ldHJ5VGltZXNjYWxlS3ViZVNlY3JldFJlZnNSZXNwb25zZRJFCgtzZWNyZXRfcmVmcxgBIAMoCzIwLmNoYWxrLnNlcnZlci52MS5UZWxlbWV0cnlUaW1lc2NhbGVLdWJlU2VjcmV0UmVmMsUCCg5NYW5hZ2VyU2VydmljZRKEAQoWR2V0Q2x1c3RlckVudmlyb25tZW50cxIuLmNoYWxrLnNlcnZlci52MS5HZXRDbHVzdGVyRW52aXJvbm1lbnRzUmVxdWVzdBovLmNoYWxrLnNlcnZlci52MS5HZXRDbHVzdGVyRW52aXJvbm1lbnRzUmVzcG9uc2UiCYgCAZACAYB9AhKrAQokTGlzdFRlbGVtZXRyeVRpbWVzY2FsZUt1YmVTZWNyZXRSZWZzEjwuY2hhbGsuc2VydmVyLnYxLkxpc3RUZWxlbWV0cnlUaW1lc2NhbGVLdWJlU2VjcmV0UmVmc1JlcXVlc3QaPS5jaGFsay5zZXJ2ZXIudjEuTGlzdFRlbGVtZXRyeVRpbWVzY2FsZUt1YmVTZWNyZXRSZWZzUmVzcG9uc2UiBpACAYB9C0IUWhJzZXJ2ZXIvdjE7c2VydmVydjFiBnByb3RvMw", [file_chalk_auth_v1_permissions]);
+  fileDesc("Ch1jaGFsay9zZXJ2ZXIvdjEvbWFuYWdlci5wcm90bxIPY2hhbGsuc2VydmVyLnYxIjkKHUdldENsdXN0ZXJFbnZpcm9ubWVudHNSZXF1ZXN0EhQKDGNsdXN0ZXJfbmFtZRgBIAEoCToCGAEiPQoeR2V0Q2x1c3RlckVudmlyb25tZW50c1Jlc3BvbnNlEhcKD2Vudmlyb25tZW50X2lkcxgBIAMoCToCGAEylwEKDk1hbmFnZXJTZXJ2aWNlEoQBChZHZXRDbHVzdGVyRW52aXJvbm1lbnRzEi4uY2hhbGsuc2VydmVyLnYxLkdldENsdXN0ZXJFbnZpcm9ubWVudHNSZXF1ZXN0Gi8uY2hhbGsuc2VydmVyLnYxLkdldENsdXN0ZXJFbnZpcm9ubWVudHNSZXNwb25zZSIJiAIBkAIBgH0CQhRaEnNlcnZlci92MTtzZXJ2ZXJ2MWIGcHJvdG8z", [file_chalk_auth_v1_permissions]);
 
 /**
  * @generated from message chalk.server.v1.GetClusterEnvironmentsRequest
@@ -52,72 +52,6 @@ export const GetClusterEnvironmentsResponseSchema: GenMessage<GetClusterEnvironm
   messageDesc(file_chalk_server_v1_manager, 1);
 
 /**
- * @generated from message chalk.server.v1.TelemetryTimescaleKubeSecretRef
- */
-export type TelemetryTimescaleKubeSecretRef = Message<"chalk.server.v1.TelemetryTimescaleKubeSecretRef"> & {
-  /**
-   * @generated from field: string environment_id = 1;
-   */
-  environmentId: string;
-
-  /**
-   * @generated from field: string kube_secret_name = 2;
-   */
-  kubeSecretName: string;
-
-  /**
-   * @generated from field: string kube_secret_key = 3;
-   */
-  kubeSecretKey: string;
-};
-
-/**
- * Describes the message chalk.server.v1.TelemetryTimescaleKubeSecretRef.
- * Use `create(TelemetryTimescaleKubeSecretRefSchema)` to create a new message.
- */
-export const TelemetryTimescaleKubeSecretRefSchema: GenMessage<TelemetryTimescaleKubeSecretRef> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_manager, 2);
-
-/**
- * @generated from message chalk.server.v1.ListTelemetryTimescaleKubeSecretRefsRequest
- */
-export type ListTelemetryTimescaleKubeSecretRefsRequest = Message<"chalk.server.v1.ListTelemetryTimescaleKubeSecretRefsRequest"> & {
-  /**
-   * @generated from field: string cluster_name = 1;
-   */
-  clusterName: string;
-
-  /**
-   * @generated from field: string telemetry_deployment_id = 2;
-   */
-  telemetryDeploymentId: string;
-};
-
-/**
- * Describes the message chalk.server.v1.ListTelemetryTimescaleKubeSecretRefsRequest.
- * Use `create(ListTelemetryTimescaleKubeSecretRefsRequestSchema)` to create a new message.
- */
-export const ListTelemetryTimescaleKubeSecretRefsRequestSchema: GenMessage<ListTelemetryTimescaleKubeSecretRefsRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_manager, 3);
-
-/**
- * @generated from message chalk.server.v1.ListTelemetryTimescaleKubeSecretRefsResponse
- */
-export type ListTelemetryTimescaleKubeSecretRefsResponse = Message<"chalk.server.v1.ListTelemetryTimescaleKubeSecretRefsResponse"> & {
-  /**
-   * @generated from field: repeated chalk.server.v1.TelemetryTimescaleKubeSecretRef secret_refs = 1;
-   */
-  secretRefs: TelemetryTimescaleKubeSecretRef[];
-};
-
-/**
- * Describes the message chalk.server.v1.ListTelemetryTimescaleKubeSecretRefsResponse.
- * Use `create(ListTelemetryTimescaleKubeSecretRefsResponseSchema)` to create a new message.
- */
-export const ListTelemetryTimescaleKubeSecretRefsResponseSchema: GenMessage<ListTelemetryTimescaleKubeSecretRefsResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_server_v1_manager, 4);
-
-/**
  * @generated from service chalk.server.v1.ManagerService
  */
 export const ManagerService: GenService<{
@@ -129,14 +63,6 @@ export const ManagerService: GenService<{
     methodKind: "unary";
     input: typeof GetClusterEnvironmentsRequestSchema;
     output: typeof GetClusterEnvironmentsResponseSchema;
-  },
-  /**
-   * @generated from rpc chalk.server.v1.ManagerService.ListTelemetryTimescaleKubeSecretRefs
-   */
-  listTelemetryTimescaleKubeSecretRefs: {
-    methodKind: "unary";
-    input: typeof ListTelemetryTimescaleKubeSecretRefsRequestSchema;
-    output: typeof ListTelemetryTimescaleKubeSecretRefsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_chalk_server_v1_manager, 0);
