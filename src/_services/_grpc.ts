@@ -113,7 +113,7 @@ export class ChalkGRPCService {
               const message =
                 error.code === status.UNAVAILABLE &&
                 !fullMetadata.get("X-Chalk-Branch-Id").length
-                  ? onlineQueryMessage(error.details, error.name)
+                  ? onlineQueryMessage(error.details || error.name)
                   : error.name;
               return reject(
                 new ChalkError(message, {

@@ -15,13 +15,11 @@ it.each([
     { apiServer: "https://api.test" } as any,
     service
   );
-  jest
-    .spyOn(credentials, "get")
-    .mockResolvedValue({
-      access_token: "test",
-      token_type: "Bearer",
-      expires_in: 600,
-    });
+  jest.spyOn(credentials, "get").mockResolvedValue({
+    access_token: "test",
+    token_type: "Bearer",
+    expires_in: 600,
+  });
   const query = service.v1_query_online({
     baseUrl: "https://engine.test",
     credentials,
@@ -30,14 +28,23 @@ it.each([
   });
   await expect(query).rejects.toMatchObject({
     httpStatus: status,
-    message: hint ? expect.stringContaining("may be scaling back up") : body,
+    message: hint
+      ? "This query engine is scaling up from zero. Please retry in a moment."
+      : body,
   });
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-it("preserves the original gRPC fallback and avoids duplicate hints", () => {
-  expect(onlineQueryMessage("unrelated", "Error")).toBe("Error");
-  const message = onlineQueryMessage("no healthy upstream", "Error");
-  expect(message).toContain("may be scaling back up");
+it("returns one message across server versions", () => {
+  const message = "Older server wording";
   expect(onlineQueryMessage(message)).toBe(message);
+  expect(onlineQueryMessage(JSON.stringify({ detail: message, message }))).toBe(
+    message
+  );
+  expect(onlineQueryMessage(JSON.stringify({ status: 503, message }))).toBe(
+    message
+  );
+  expect(onlineQueryMessage(message + " no healthy upstream")).toBe(
+    "This query engine is scaling up from zero. Please retry in a moment."
+  );
 });

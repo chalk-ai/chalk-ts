@@ -24,21 +24,23 @@ export function isChalkError(error: unknown): error is ChalkError {
   return error instanceof ChalkError;
 }
 
-const engineStartupHint =
-  "The query engine is temporarily unavailable. It may be scaling back up after a period of inactivity. Retry your query in a few seconds.";
-
-export function onlineQueryMessage(
-  details: string,
-  fallback = details
-): string {
+export function onlineQueryMessage(details: string): string {
   const bytes = new TextEncoder().encode(details.slice(0, 512));
   const prefix = new TextDecoder().decode(bytes.subarray(0, 512)).toLowerCase();
-  if (prefix.includes(engineStartupHint.toLowerCase())) return details;
   if (
     prefix.includes("upstream connect error") ||
     prefix.includes("no healthy upstream")
   ) {
-    return engineStartupHint + " " + details;
+    return "This query engine is scaling up from zero. Please retry in a moment.";
   }
-  return fallback;
+  if (details.trimStart().startsWith("{")) {
+    try {
+      const body = JSON.parse(details);
+      const message = body.detail ?? body.message;
+      if (typeof message === "string" && message) return message;
+    } catch {
+      // Keep the original response if it isn't JSON.
+    }
+  }
+  return details;
 }
