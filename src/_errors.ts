@@ -23,3 +23,18 @@ export class ChalkError extends Error {
 export function isChalkError(error: unknown): error is ChalkError {
   return error instanceof ChalkError;
 }
+
+export function onlineQueryMessage(
+  details: string,
+  fallback = details
+): string {
+  const bytes = new TextEncoder().encode(details.slice(0, 512));
+  const prefix = new TextDecoder().decode(bytes.subarray(0, 512)).toLowerCase();
+  if (
+    prefix.includes("upstream connect error") ||
+    prefix.includes("no healthy upstream")
+  ) {
+    return "This query engine is scaling up from zero. Please retry in a moment.";
+  }
+  return fallback;
+}

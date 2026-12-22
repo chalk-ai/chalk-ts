@@ -7,7 +7,7 @@ import {
   ServiceError,
   status,
 } from "@grpc/grpc-js";
-import { ChalkError } from "../_errors";
+import { ChalkError, onlineQueryMessage } from "../_errors";
 import { CredentialsHolder } from "./_credentials";
 import { QueryServiceClient } from "../gen/proto/chalk/engine/v1/query_server.pb";
 import {
@@ -110,8 +110,13 @@ export class ChalkGRPCService {
           call(req, fullMetadata, (error: ServiceError | null, resp: Resp) => {
             if (error != null) {
               console.error(`[Chalk] ${error}`);
+              const message =
+                error.code === status.UNAVAILABLE &&
+                !fullMetadata.get("X-Chalk-Branch-Id").length
+                  ? onlineQueryMessage(error.details ?? "", error.name)
+                  : error.name;
               return reject(
-                new ChalkError(error.name, {
+                new ChalkError(message, {
                   httpStatus: error.code,
                   httpStatusText: error.message,
                 })
