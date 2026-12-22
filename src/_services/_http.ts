@@ -1,4 +1,4 @@
-import { ChalkError, isChalkError } from "../_errors";
+import { ChalkError, isChalkError, onlineQueryMessage } from "../_errors";
 import {
   ChalkPrimitiveType,
   CustomFetchClient,
@@ -367,7 +367,14 @@ export class ChalkHTTPService {
         );
         if (result.status < 200 || result.status >= 300) {
           const errorText = await result.text();
-          throw new ChalkError(errorText, {
+          const message =
+            result.status === 503 &&
+            (opts.path === "/v1/query/online" ||
+              opts.path === "/v1/query/feather") &&
+            !headers.get("X-Chalk-Branch-Id")
+              ? onlineQueryMessage(errorText)
+              : errorText;
+          throw new ChalkError(message, {
             httpStatus: result.status,
             httpStatusText: result.statusText,
           });

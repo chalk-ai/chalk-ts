@@ -23,3 +23,22 @@ export class ChalkError extends Error {
 export function isChalkError(error: unknown): error is ChalkError {
   return error instanceof ChalkError;
 }
+
+const engineStartupHint =
+  "The Chalk engine may be starting up after inactivity. Retry your query with exponential backoff for up to 2 minutes.";
+
+export function onlineQueryMessage(
+  details: string,
+  fallback = details
+): string {
+  const bytes = new TextEncoder().encode(details.slice(0, 512));
+  const prefix = new TextDecoder().decode(bytes.subarray(0, 512)).toLowerCase();
+  if (prefix.includes(engineStartupHint.toLowerCase())) return details;
+  if (
+    prefix.includes("upstream connect error") ||
+    prefix.includes("no healthy upstream")
+  ) {
+    return engineStartupHint + " " + details;
+  }
+  return fallback;
+}
