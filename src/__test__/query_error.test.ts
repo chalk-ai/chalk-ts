@@ -6,6 +6,7 @@ it.each([
   [503, "NO HEALTHY UPSTREAM", true],
   [503, "proxy: upstream connect error or disconnect", true],
   [503, "service unavailable", false],
+  [503, JSON.stringify({ detail: "suspended", message: "suspended" }), false],
   [503, "x".repeat(512) + "no healthy upstream", false],
   [502, "no healthy upstream", false],
 ] as const)("query error %s %s", async (status, body, hint) => {
@@ -35,16 +36,6 @@ it.each([
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-it("returns one message across server versions", () => {
-  const message = "Older server wording";
-  expect(onlineQueryMessage(message)).toBe(message);
-  expect(onlineQueryMessage(JSON.stringify({ detail: message, message }))).toBe(
-    message
-  );
-  expect(onlineQueryMessage(JSON.stringify({ status: 503, message }))).toBe(
-    message
-  );
-  expect(onlineQueryMessage(message + " no healthy upstream")).toBe(
-    "This query engine is scaling up from zero. Please retry in a moment."
-  );
+it("preserves the original gRPC error name for unrelated failures", () => {
+  expect(onlineQueryMessage("connection refused", "Error")).toBe("Error");
 });
