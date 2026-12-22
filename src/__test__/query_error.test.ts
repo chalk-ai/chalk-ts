@@ -30,7 +30,7 @@ it.each([
   });
   await expect(query).rejects.toMatchObject({
     httpStatus: status,
-    message: hint ? expect.stringContaining("may be starting up") : body,
+    message: hint ? expect.stringContaining("may be scaling back up") : body,
   });
   expect(fetch).toHaveBeenCalledTimes(1);
 });
@@ -38,6 +38,6 @@ it.each([
 it("preserves the original gRPC fallback and avoids duplicate hints", () => {
   expect(onlineQueryMessage("unrelated", "Error")).toBe("Error");
   const message = onlineQueryMessage("no healthy upstream", "Error");
-  expect(message).toContain("may be starting up");
+  expect(message).toContain("may be scaling back up");
   expect(onlineQueryMessage(message)).toBe(message);
 });

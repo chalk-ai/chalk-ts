@@ -25,7 +25,7 @@ export function isChalkError(error: unknown): error is ChalkError {
 }
 
 const engineStartupHint =
-  "The Chalk engine may be starting up after inactivity. Retry your query with exponential backoff for up to 2 minutes.";
+  "The query engine is temporarily unavailable. It may be scaling back up after a period of inactivity. Retry your query in a few seconds.";
 
 export function onlineQueryMessage(
   details: string,
