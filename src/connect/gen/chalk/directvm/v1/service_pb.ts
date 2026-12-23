@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file chalk/directvm/v1/service.proto.
  */
 export const file_chalk_directvm_v1_service: GenFile = /*@__PURE__*/
-  fileDesc("Ch9jaGFsay9kaXJlY3R2bS92MS9zZXJ2aWNlLnByb3RvEhFjaGFsay5kaXJlY3R2bS52MSKmAQoFU3RhZ2USCwoDa2V5GAEgASgJEi4KBnN0YXR1cxgCIAEoDjIeLmNoYWxrLmRpcmVjdHZtLnYxLlN0YWdlU3RhdHVzEi4KCnN0YXJ0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKDGNvbXBsZXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiYgoEUG9ydBIxCghwcm90b2NvbBgBIAEoDjIfLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnRQcm90b2NvbBITCgtwdWJsaWNfcG9ydBgCIAEoDRISCgpndWVzdF9wb3J0GAMgASgNItMBChJWaXJ0dWFsTWFjaGluZVNwZWMSDwoHbm9kZV9pZBgBIAEoCRIQCghob3N0bmFtZRgCIAEoCRINCgVpbWFnZRgDIAEoCRIXCg9zc2hfcHVibGljX2tleXMYBCADKAkSFgoJZ3B1X2NvdW50GAUgASgNSACIAQESDQoFdmNwdXMYBiABKA0SEgoKbWVtb3J5X2dpYhgHIAEoDRIQCghkaXNrX2dpYhgIIAEoDRIXCgl1c2VyX2RhdGEYCSABKAlCBNihJwFCDAoKX2dwdV9jb3VudCKLAwoOVmlydHVhbE1hY2hpbmUSCgoCaWQYASABKAkSMwoEc3BlYxgCIAEoCzIlLmNoYWxrLmRpcmVjdHZtLnYxLlZpcnR1YWxNYWNoaW5lU3BlYxI3CgZzdGF0dXMYAyABKA4yJy5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZVN0YXR1cxIoCgZzdGFnZXMYBCADKAsyGC5jaGFsay5kaXJlY3R2bS52MS5TdGFnZRIPCgdtZXNzYWdlGAUgASgJEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEiwKCHJlYWR5X2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIKCgJpcBgIIAEoCRIMCgRwb3J0GAkgASgNEhAKCHVzZXJuYW1lGAogASgJEiYKBXBvcnRzGAsgAygLMhcuY2hhbGsuZGlyZWN0dm0udjEuUG9ydBISCgpzc2hfY2xvc2VkGAwgASgIImYKG0xhdW5jaFZpcnR1YWxNYWNoaW5lUmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEjMKBHNwZWMYAiABKAsyJS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZVNwZWMiWgocTGF1bmNoVmlydHVhbE1hY2hpbmVSZXNwb25zZRI6Cg92aXJ0dWFsX21hY2hpbmUYASABKAsyIS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZSImChhHZXRWaXJ0dWFsTWFjaGluZVJlcXVlc3QSCgoCaWQYASABKAkiVwoZR2V0VmlydHVhbE1hY2hpbmVSZXNwb25zZRI6Cg92aXJ0dWFsX21hY2hpbmUYASABKAsyIS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZSJiChpMaXN0VmlydHVhbE1hY2hpbmVzUmVxdWVzdBISCgVsaW1pdBgBIAEoDUgAiAEBEhcKCnBhZ2VfdG9rZW4YAiABKAlIAYgBAUIICgZfbGltaXRCDQoLX3BhZ2VfdG9rZW4ijAEKG0xpc3RWaXJ0dWFsTWFjaGluZXNSZXNwb25zZRI7ChB2aXJ0dWFsX21hY2hpbmVzGAEgAygLMiEuY2hhbGsuZGlyZWN0dm0udjEuVmlydHVhbE1hY2hpbmUSHAoPbmV4dF9wYWdlX3Rva2VuGAIgASgJSACIAQFCEgoQX25leHRfcGFnZV90b2tlbiJnCh1TZXRWaXJ0dWFsTWFjaGluZVBvcnRzUmVxdWVzdBIKCgJpZBgBIAEoCRImCgVwb3J0cxgCIAMoCzIXLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnQSEgoKc3NoX2Nsb3NlZBgDIAEoCCJcCh5TZXRWaXJ0dWFsTWFjaGluZVBvcnRzUmVzcG9uc2USOgoPdmlydHVhbF9tYWNoaW5lGAEgASgLMiEuY2hhbGsuZGlyZWN0dm0udjEuVmlydHVhbE1hY2hpbmUiKQobRGVsZXRlVmlydHVhbE1hY2hpbmVSZXF1ZXN0EgoKAmlkGAEgASgJIh4KHERlbGV0ZVZpcnR1YWxNYWNoaW5lUmVzcG9uc2Uq9wEKFFZpcnR1YWxNYWNoaW5lU3RhdHVzEiYKIlZJUlRVQUxfTUFDSElORV9TVEFUVVNfVU5TUEVDSUZJRUQQABInCiNWSVJUVUFMX01BQ0hJTkVfU1RBVFVTX1BST1ZJU0lPTklORxABEiIKHlZJUlRVQUxfTUFDSElORV9TVEFUVVNfUlVOTklORxACEiEKHVZJUlRVQUxfTUFDSElORV9TVEFUVVNfRkFJTEVEEAMSIwofVklSVFVBTF9NQUNISU5FX1NUQVRVU19ERUxFVElORxAEEiIKHlZJUlRVQUxfTUFDSElORV9TVEFUVVNfU1RPUFBFRBAFKpQBCgtTdGFnZVN0YXR1cxIcChhTVEFHRV9TVEFUVVNfVU5TUEVDSUZJRUQQABIYChRTVEFHRV9TVEFUVVNfUEVORElORxABEhgKFFNUQUdFX1NUQVRVU19SVU5OSU5HEAISGgoWU1RBR0VfU1RBVFVTX1NVQ0NFRURFRBADEhcKE1NUQUdFX1NUQVRVU19GQUlMRUQQBCpbCgxQb3J0UHJvdG9jb2wSHQoZUE9SVF9QUk9UT0NPTF9VTlNQRUNJRklFRBAAEhUKEVBPUlRfUFJPVE9DT0xfVENQEAESFQoRUE9SVF9QUk9UT0NPTF9VRFAQAjL9BQoPRGlyZWN0Vm1TZXJ2aWNlEp4BChRMYXVuY2hWaXJ0dWFsTWFjaGluZRIuLmNoYWxrLmRpcmVjdHZtLnYxLkxhdW5jaFZpcnR1YWxNYWNoaW5lUmVxdWVzdBovLmNoYWxrLmRpcmVjdHZtLnYxLkxhdW5jaFZpcnR1YWxNYWNoaW5lUmVzcG9uc2UiJYB9PIrTDh4IAhIaTGF1bmNoZWQgYSB2aXJ0dWFsIG1hY2hpbmUSdgoRR2V0VmlydHVhbE1hY2hpbmUSKy5jaGFsay5kaXJlY3R2bS52MS5HZXRWaXJ0dWFsTWFjaGluZVJlcXVlc3QaLC5jaGFsay5kaXJlY3R2bS52MS5HZXRWaXJ0dWFsTWFjaGluZVJlc3BvbnNlIgaQAgGAfTsSfAoTTGlzdFZpcnR1YWxNYWNoaW5lcxItLmNoYWxrLmRpcmVjdHZtLnYxLkxpc3RWaXJ0dWFsTWFjaGluZXNSZXF1ZXN0Gi4uY2hhbGsuZGlyZWN0dm0udjEuTGlzdFZpcnR1YWxNYWNoaW5lc1Jlc3BvbnNlIgaQAgGAfTsSsgEKFlNldFZpcnR1YWxNYWNoaW5lUG9ydHMSMC5jaGFsay5kaXJlY3R2bS52MS5TZXRWaXJ0dWFsTWFjaGluZVBvcnRzUmVxdWVzdBoxLmNoYWxrLmRpcmVjdHZtLnYxLlNldFZpcnR1YWxNYWNoaW5lUG9ydHNSZXNwb25zZSIzgH08itMOLAgCEihDaGFuZ2VkIGEgdmlydHVhbCBtYWNoaW5lJ3MgcHVibGljIHBvcnRzEp0BChREZWxldGVWaXJ0dWFsTWFjaGluZRIuLmNoYWxrLmRpcmVjdHZtLnYxLkRlbGV0ZVZpcnR1YWxNYWNoaW5lUmVxdWVzdBovLmNoYWxrLmRpcmVjdHZtLnYxLkRlbGV0ZVZpcnR1YWxNYWNoaW5lUmVzcG9uc2UiJIB9PIrTDh0IAhIZRGVsZXRlZCBhIHZpcnR1YWwgbWFjaGluZUIYWhZkaXJlY3R2bS92MTtkaXJlY3R2bXYxYgZwcm90bzM", [file_chalk_auth_v1_audit, file_chalk_auth_v1_permissions, file_chalk_utils_v1_sensitive, file_google_protobuf_timestamp]);
+  fileDesc("Ch9jaGFsay9kaXJlY3R2bS92MS9zZXJ2aWNlLnByb3RvEhFjaGFsay5kaXJlY3R2bS52MSKmAQoFU3RhZ2USCwoDa2V5GAEgASgJEi4KBnN0YXR1cxgCIAEoDjIeLmNoYWxrLmRpcmVjdHZtLnYxLlN0YWdlU3RhdHVzEi4KCnN0YXJ0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKDGNvbXBsZXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiYgoEUG9ydBIxCghwcm90b2NvbBgBIAEoDjIfLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnRQcm90b2NvbBITCgtwdWJsaWNfcG9ydBgCIAEoDRISCgpndWVzdF9wb3J0GAMgASgNIpQBCglQb3J0RXJyb3ISMQoIcHJvdG9jb2wYASABKA4yHy5jaGFsay5kaXJlY3R2bS52MS5Qb3J0UHJvdG9jb2wSEwoLcHVibGljX3BvcnQYAiABKA0SLgoEY29kZRgDIAEoDjIgLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnRFcnJvckNvZGUSDwoHbWVzc2FnZRgEIAEoCSKjAQoKUG9ydFN0YXR1cxIrCgVzdGF0ZRgBIAEoDjIcLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnRTdGF0ZRIoCgdhcHBsaWVkGAIgAygLMhcuY2hhbGsuZGlyZWN0dm0udjEuUG9ydBIQCghzc2hfb3BlbhgDIAEoCBIsCgZlcnJvcnMYBCADKAsyHC5jaGFsay5kaXJlY3R2bS52MS5Qb3J0RXJyb3IiKgoLQ3VzdG9tSW1hZ2USCwoDdXJsGAEgASgJEg4KBnNoYTI1NhgCIAEoCSKJAgoSVmlydHVhbE1hY2hpbmVTcGVjEg8KB25vZGVfaWQYASABKAkSEAoIaG9zdG5hbWUYAiABKAkSDQoFaW1hZ2UYAyABKAkSFwoPc3NoX3B1YmxpY19rZXlzGAQgAygJEhYKCWdwdV9jb3VudBgFIAEoDUgAiAEBEg0KBXZjcHVzGAYgASgNEhIKCm1lbW9yeV9naWIYByABKA0SEAoIZGlza19naWIYCCABKA0SFwoJdXNlcl9kYXRhGAkgASgJQgTYoScBEjQKDGN1c3RvbV9pbWFnZRgKIAEoCzIeLmNoYWxrLmRpcmVjdHZtLnYxLkN1c3RvbUltYWdlQgwKCl9ncHVfY291bnQivwMKDlZpcnR1YWxNYWNoaW5lEgoKAmlkGAEgASgJEjMKBHNwZWMYAiABKAsyJS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZVNwZWMSNwoGc3RhdHVzGAMgASgOMicuY2hhbGsuZGlyZWN0dm0udjEuVmlydHVhbE1hY2hpbmVTdGF0dXMSKAoGc3RhZ2VzGAQgAygLMhguY2hhbGsuZGlyZWN0dm0udjEuU3RhZ2USDwoHbWVzc2FnZRgFIAEoCRIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIsCghyZWFkeV9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASCgoCaXAYCCABKAkSDAoEcG9ydBgJIAEoDRIQCgh1c2VybmFtZRgKIAEoCRImCgVwb3J0cxgLIAMoCzIXLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnQSEgoKc3NoX2Nsb3NlZBgMIAEoCBIyCgtwb3J0X3N0YXR1cxgNIAEoCzIdLmNoYWxrLmRpcmVjdHZtLnYxLlBvcnRTdGF0dXMiZgobTGF1bmNoVmlydHVhbE1hY2hpbmVSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkSMwoEc3BlYxgCIAEoCzIlLmNoYWxrLmRpcmVjdHZtLnYxLlZpcnR1YWxNYWNoaW5lU3BlYyJaChxMYXVuY2hWaXJ0dWFsTWFjaGluZVJlc3BvbnNlEjoKD3ZpcnR1YWxfbWFjaGluZRgBIAEoCzIhLmNoYWxrLmRpcmVjdHZtLnYxLlZpcnR1YWxNYWNoaW5lIiYKGEdldFZpcnR1YWxNYWNoaW5lUmVxdWVzdBIKCgJpZBgBIAEoCSJXChlHZXRWaXJ0dWFsTWFjaGluZVJlc3BvbnNlEjoKD3ZpcnR1YWxfbWFjaGluZRgBIAEoCzIhLmNoYWxrLmRpcmVjdHZtLnYxLlZpcnR1YWxNYWNoaW5lImIKGkxpc3RWaXJ0dWFsTWFjaGluZXNSZXF1ZXN0EhIKBWxpbWl0GAEgASgNSACIAQESFwoKcGFnZV90b2tlbhgCIAEoCUgBiAEBQggKBl9saW1pdEINCgtfcGFnZV90b2tlbiKMAQobTGlzdFZpcnR1YWxNYWNoaW5lc1Jlc3BvbnNlEjsKEHZpcnR1YWxfbWFjaGluZXMYASADKAsyIS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZRIcCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAlIAIgBAUISChBfbmV4dF9wYWdlX3Rva2VuImcKHVNldFZpcnR1YWxNYWNoaW5lUG9ydHNSZXF1ZXN0EgoKAmlkGAEgASgJEiYKBXBvcnRzGAIgAygLMhcuY2hhbGsuZGlyZWN0dm0udjEuUG9ydBISCgpzc2hfY2xvc2VkGAMgASgIIlwKHlNldFZpcnR1YWxNYWNoaW5lUG9ydHNSZXNwb25zZRI6Cg92aXJ0dWFsX21hY2hpbmUYASABKAsyIS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZSInChlTdG9wVmlydHVhbE1hY2hpbmVSZXF1ZXN0EgoKAmlkGAEgASgJIlgKGlN0b3BWaXJ0dWFsTWFjaGluZVJlc3BvbnNlEjoKD3ZpcnR1YWxfbWFjaGluZRgBIAEoCzIhLmNoYWxrLmRpcmVjdHZtLnYxLlZpcnR1YWxNYWNoaW5lIigKGlN0YXJ0VmlydHVhbE1hY2hpbmVSZXF1ZXN0EgoKAmlkGAEgASgJIlkKG1N0YXJ0VmlydHVhbE1hY2hpbmVSZXNwb25zZRI6Cg92aXJ0dWFsX21hY2hpbmUYASABKAsyIS5jaGFsay5kaXJlY3R2bS52MS5WaXJ0dWFsTWFjaGluZSIpChtEZWxldGVWaXJ0dWFsTWFjaGluZVJlcXVlc3QSCgoCaWQYASABKAkiHgocRGVsZXRlVmlydHVhbE1hY2hpbmVSZXNwb25zZSrBAgoUVmlydHVhbE1hY2hpbmVTdGF0dXMSJgoiVklSVFVBTF9NQUNISU5FX1NUQVRVU19VTlNQRUNJRklFRBAAEicKI1ZJUlRVQUxfTUFDSElORV9TVEFUVVNfUFJPVklTSU9OSU5HEAESIgoeVklSVFVBTF9NQUNISU5FX1NUQVRVU19SVU5OSU5HEAISIQodVklSVFVBTF9NQUNISU5FX1NUQVRVU19GQUlMRUQQAxIjCh9WSVJUVUFMX01BQ0hJTkVfU1RBVFVTX0RFTEVUSU5HEAQSIgoeVklSVFVBTF9NQUNISU5FX1NUQVRVU19TVE9QUEVEEAUSIwofVklSVFVBTF9NQUNISU5FX1NUQVRVU19TVE9QUElORxAGEiMKH1ZJUlRVQUxfTUFDSElORV9TVEFUVVNfU1RBUlRJTkcQByqUAQoLU3RhZ2VTdGF0dXMSHAoYU1RBR0VfU1RBVFVTX1VOU1BFQ0lGSUVEEAASGAoUU1RBR0VfU1RBVFVTX1BFTkRJTkcQARIYChRTVEFHRV9TVEFUVVNfUlVOTklORxACEhoKFlNUQUdFX1NUQVRVU19TVUNDRUVERUQQAxIXChNTVEFHRV9TVEFUVVNfRkFJTEVEEAQqWwoMUG9ydFByb3RvY29sEh0KGVBPUlRfUFJPVE9DT0xfVU5TUEVDSUZJRUQQABIVChFQT1JUX1BST1RPQ09MX1RDUBABEhUKEVBPUlRfUFJPVE9DT0xfVURQEAIqbgoJUG9ydFN0YXRlEhoKFlBPUlRfU1RBVEVfVU5TUEVDSUZJRUQQABIWChJQT1JUX1NUQVRFX1BFTkRJTkcQARIWChJQT1JUX1NUQVRFX0FQUExJRUQQAhIVChFQT1JUX1NUQVRFX0ZBSUxFRBADKo8BCg1Qb3J0RXJyb3JDb2RlEh8KG1BPUlRfRVJST1JfQ09ERV9VTlNQRUNJRklFRBAAEhoKFlBPUlRfRVJST1JfQ09ERV9JTl9VU0UQARIhCh1QT1JUX0VSUk9SX0NPREVfTk9UX0FWQUlMQUJMRRACEh4KGlBPUlRfRVJST1JfQ09ERV9IT1NUX0VSUk9SEAMytAgKD0RpcmVjdFZtU2VydmljZRKeAQoUTGF1bmNoVmlydHVhbE1hY2hpbmUSLi5jaGFsay5kaXJlY3R2bS52MS5MYXVuY2hWaXJ0dWFsTWFjaGluZVJlcXVlc3QaLy5jaGFsay5kaXJlY3R2bS52MS5MYXVuY2hWaXJ0dWFsTWFjaGluZVJlc3BvbnNlIiWAfVWK0w4eCAISGkxhdW5jaGVkIGEgdmlydHVhbCBtYWNoaW5lEnYKEUdldFZpcnR1YWxNYWNoaW5lEisuY2hhbGsuZGlyZWN0dm0udjEuR2V0VmlydHVhbE1hY2hpbmVSZXF1ZXN0GiwuY2hhbGsuZGlyZWN0dm0udjEuR2V0VmlydHVhbE1hY2hpbmVSZXNwb25zZSIGkAIBgH1UEnwKE0xpc3RWaXJ0dWFsTWFjaGluZXMSLS5jaGFsay5kaXJlY3R2bS52MS5MaXN0VmlydHVhbE1hY2hpbmVzUmVxdWVzdBouLmNoYWxrLmRpcmVjdHZtLnYxLkxpc3RWaXJ0dWFsTWFjaGluZXNSZXNwb25zZSIGkAIBgH1UErIBChZTZXRWaXJ0dWFsTWFjaGluZVBvcnRzEjAuY2hhbGsuZGlyZWN0dm0udjEuU2V0VmlydHVhbE1hY2hpbmVQb3J0c1JlcXVlc3QaMS5jaGFsay5kaXJlY3R2bS52MS5TZXRWaXJ0dWFsTWFjaGluZVBvcnRzUmVzcG9uc2UiM4B9VYrTDiwIAhIoQ2hhbmdlZCBhIHZpcnR1YWwgbWFjaGluZSdzIHB1YmxpYyBwb3J0cxKXAQoSU3RvcFZpcnR1YWxNYWNoaW5lEiwuY2hhbGsuZGlyZWN0dm0udjEuU3RvcFZpcnR1YWxNYWNoaW5lUmVxdWVzdBotLmNoYWxrLmRpcmVjdHZtLnYxLlN0b3BWaXJ0dWFsTWFjaGluZVJlc3BvbnNlIiSAfVWK0w4dCAISGVN0b3BwZWQgYSB2aXJ0dWFsIG1hY2hpbmUSmgEKE1N0YXJ0VmlydHVhbE1hY2hpbmUSLS5jaGFsay5kaXJlY3R2bS52MS5TdGFydFZpcnR1YWxNYWNoaW5lUmVxdWVzdBouLmNoYWxrLmRpcmVjdHZtLnYxLlN0YXJ0VmlydHVhbE1hY2hpbmVSZXNwb25zZSIkgH1VitMOHQgCEhlTdGFydGVkIGEgdmlydHVhbCBtYWNoaW5lEp0BChREZWxldGVWaXJ0dWFsTWFjaGluZRIuLmNoYWxrLmRpcmVjdHZtLnYxLkRlbGV0ZVZpcnR1YWxNYWNoaW5lUmVxdWVzdBovLmNoYWxrLmRpcmVjdHZtLnYxLkRlbGV0ZVZpcnR1YWxNYWNoaW5lUmVzcG9uc2UiJIB9VYrTDh0IAhIZRGVsZXRlZCBhIHZpcnR1YWwgbWFjaGluZUIYWhZkaXJlY3R2bS92MTtkaXJlY3R2bXYxYgZwcm90bzM", [file_chalk_auth_v1_audit, file_chalk_auth_v1_permissions, file_chalk_utils_v1_sensitive, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message chalk.directvm.v1.Stage
@@ -84,6 +84,109 @@ export const PortSchema: GenMessage<Port> = /*@__PURE__*/
   messageDesc(file_chalk_directvm_v1_service, 1);
 
 /**
+ * @generated from message chalk.directvm.v1.PortError
+ */
+export type PortError = Message<"chalk.directvm.v1.PortError"> & {
+  /**
+   * @generated from field: chalk.directvm.v1.PortProtocol protocol = 1;
+   */
+  protocol: PortProtocol;
+
+  /**
+   * One of `ports`, one that was to be closed, or the VM's own SSH port.
+   *
+   * @generated from field: uint32 public_port = 2;
+   */
+  publicPort: number;
+
+  /**
+   * @generated from field: chalk.directvm.v1.PortErrorCode code = 3;
+   */
+  code: PortErrorCode;
+
+  /**
+   * For people. It can change.
+   *
+   * @generated from field: string message = 4;
+   */
+  message: string;
+};
+
+/**
+ * Describes the message chalk.directvm.v1.PortError.
+ * Use `create(PortErrorSchema)` to create a new message.
+ */
+export const PortErrorSchema: GenMessage<PortError> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 2);
+
+/**
+ * What the host has in place, as opposed to what was asked for.
+ *
+ * @generated from message chalk.directvm.v1.PortStatus
+ */
+export type PortStatus = Message<"chalk.directvm.v1.PortStatus"> & {
+  /**
+   * @generated from field: chalk.directvm.v1.PortState state = 1;
+   */
+  state: PortState;
+
+  /**
+   * The rules that the host last reported, without the VM's own SSH port.
+   *
+   * @generated from field: repeated chalk.directvm.v1.Port applied = 2;
+   */
+  applied: Port[];
+
+  /**
+   * Whether the VM's own SSH port, `VirtualMachine.port`, is open.
+   *
+   * @generated from field: bool ssh_open = 3;
+   */
+  sshOpen: boolean;
+
+  /**
+   * Set only when `state` is FAILED. The host applies all changes or none, so a port
+   * that is missing here and in `applied` waits for these.
+   *
+   * @generated from field: repeated chalk.directvm.v1.PortError errors = 4;
+   */
+  errors: PortError[];
+};
+
+/**
+ * Describes the message chalk.directvm.v1.PortStatus.
+ * Use `create(PortStatusSchema)` to create a new message.
+ */
+export const PortStatusSchema: GenMessage<PortStatus> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 3);
+
+/**
+ * @generated from message chalk.directvm.v1.CustomImage
+ */
+export type CustomImage = Message<"chalk.directvm.v1.CustomImage"> & {
+  /**
+   * A public HTTPS URL of a qcow2 file of up to 64 GiB. Redirects are not followed.
+   *
+   * @generated from field: string url = 1;
+   */
+  url: string;
+
+  /**
+   * Of the file, as 64 lowercase hexadecimal digits.
+   *
+   * @generated from field: string sha256 = 2;
+   */
+  sha256: string;
+};
+
+/**
+ * Describes the message chalk.directvm.v1.CustomImage.
+ * Use `create(CustomImageSchema)` to create a new message.
+ */
+export const CustomImageSchema: GenMessage<CustomImage> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 4);
+
+/**
  * @generated from message chalk.directvm.v1.VirtualMachineSpec
  */
 export type VirtualMachineSpec = Message<"chalk.directvm.v1.VirtualMachineSpec"> & {
@@ -102,7 +205,7 @@ export type VirtualMachineSpec = Message<"chalk.directvm.v1.VirtualMachineSpec">
   hostname: string;
 
   /**
-   * The name of a boot disk on the host.
+   * The name of a boot disk on the host. Leave it out with `custom_image`.
    *
    * @generated from field: string image = 3;
    */
@@ -144,6 +247,14 @@ export type VirtualMachineSpec = Message<"chalk.directvm.v1.VirtualMachineSpec">
    * @generated from field: string user_data = 9;
    */
   userData: string;
+
+  /**
+   * A boot disk of your own. It must boot with UEFI and run cloud-init and an SSH
+   * server. PERMISSION_DENIED unless custom images are enabled for you.
+   *
+   * @generated from field: chalk.directvm.v1.CustomImage custom_image = 10;
+   */
+  customImage?: CustomImage;
 };
 
 /**
@@ -151,7 +262,7 @@ export type VirtualMachineSpec = Message<"chalk.directvm.v1.VirtualMachineSpec">
  * Use `create(VirtualMachineSpecSchema)` to create a new message.
  */
 export const VirtualMachineSpecSchema: GenMessage<VirtualMachineSpec> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 2);
+  messageDesc(file_chalk_directvm_v1_service, 5);
 
 /**
  * @generated from message chalk.directvm.v1.VirtualMachine
@@ -212,18 +323,25 @@ export type VirtualMachine = Message<"chalk.directvm.v1.VirtualMachine"> & {
   username: string;
 
   /**
-   * The ports asked for. `message` says so if the host could not open them.
+   * The ports asked for. `port_status` says which are open.
    *
    * @generated from field: repeated chalk.directvm.v1.Port ports = 11;
    */
   ports: Port[];
 
   /**
-   * Whether the SSH port, `port`, is closed. It is open by default.
+   * Whether the SSH port, `port`, was asked to be closed. It is open by default.
    *
    * @generated from field: bool ssh_closed = 12;
    */
   sshClosed: boolean;
+
+  /**
+   * Unset until the host accepts the VM.
+   *
+   * @generated from field: chalk.directvm.v1.PortStatus port_status = 13;
+   */
+  portStatus?: PortStatus;
 };
 
 /**
@@ -231,7 +349,7 @@ export type VirtualMachine = Message<"chalk.directvm.v1.VirtualMachine"> & {
  * Use `create(VirtualMachineSchema)` to create a new message.
  */
 export const VirtualMachineSchema: GenMessage<VirtualMachine> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 3);
+  messageDesc(file_chalk_directvm_v1_service, 6);
 
 /**
  * @generated from message chalk.directvm.v1.LaunchVirtualMachineRequest
@@ -257,7 +375,7 @@ export type LaunchVirtualMachineRequest = Message<"chalk.directvm.v1.LaunchVirtu
  * Use `create(LaunchVirtualMachineRequestSchema)` to create a new message.
  */
 export const LaunchVirtualMachineRequestSchema: GenMessage<LaunchVirtualMachineRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 4);
+  messageDesc(file_chalk_directvm_v1_service, 7);
 
 /**
  * @generated from message chalk.directvm.v1.LaunchVirtualMachineResponse
@@ -274,7 +392,7 @@ export type LaunchVirtualMachineResponse = Message<"chalk.directvm.v1.LaunchVirt
  * Use `create(LaunchVirtualMachineResponseSchema)` to create a new message.
  */
 export const LaunchVirtualMachineResponseSchema: GenMessage<LaunchVirtualMachineResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 5);
+  messageDesc(file_chalk_directvm_v1_service, 8);
 
 /**
  * @generated from message chalk.directvm.v1.GetVirtualMachineRequest
@@ -291,7 +409,7 @@ export type GetVirtualMachineRequest = Message<"chalk.directvm.v1.GetVirtualMach
  * Use `create(GetVirtualMachineRequestSchema)` to create a new message.
  */
 export const GetVirtualMachineRequestSchema: GenMessage<GetVirtualMachineRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 6);
+  messageDesc(file_chalk_directvm_v1_service, 9);
 
 /**
  * @generated from message chalk.directvm.v1.GetVirtualMachineResponse
@@ -308,7 +426,7 @@ export type GetVirtualMachineResponse = Message<"chalk.directvm.v1.GetVirtualMac
  * Use `create(GetVirtualMachineResponseSchema)` to create a new message.
  */
 export const GetVirtualMachineResponseSchema: GenMessage<GetVirtualMachineResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 7);
+  messageDesc(file_chalk_directvm_v1_service, 10);
 
 /**
  * @generated from message chalk.directvm.v1.ListVirtualMachinesRequest
@@ -334,7 +452,7 @@ export type ListVirtualMachinesRequest = Message<"chalk.directvm.v1.ListVirtualM
  * Use `create(ListVirtualMachinesRequestSchema)` to create a new message.
  */
 export const ListVirtualMachinesRequestSchema: GenMessage<ListVirtualMachinesRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 8);
+  messageDesc(file_chalk_directvm_v1_service, 11);
 
 /**
  * @generated from message chalk.directvm.v1.ListVirtualMachinesResponse
@@ -358,7 +476,7 @@ export type ListVirtualMachinesResponse = Message<"chalk.directvm.v1.ListVirtual
  * Use `create(ListVirtualMachinesResponseSchema)` to create a new message.
  */
 export const ListVirtualMachinesResponseSchema: GenMessage<ListVirtualMachinesResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 9);
+  messageDesc(file_chalk_directvm_v1_service, 12);
 
 /**
  * @generated from message chalk.directvm.v1.SetVirtualMachinePortsRequest
@@ -388,7 +506,7 @@ export type SetVirtualMachinePortsRequest = Message<"chalk.directvm.v1.SetVirtua
  * Use `create(SetVirtualMachinePortsRequestSchema)` to create a new message.
  */
 export const SetVirtualMachinePortsRequestSchema: GenMessage<SetVirtualMachinePortsRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 10);
+  messageDesc(file_chalk_directvm_v1_service, 13);
 
 /**
  * @generated from message chalk.directvm.v1.SetVirtualMachinePortsResponse
@@ -405,7 +523,75 @@ export type SetVirtualMachinePortsResponse = Message<"chalk.directvm.v1.SetVirtu
  * Use `create(SetVirtualMachinePortsResponseSchema)` to create a new message.
  */
 export const SetVirtualMachinePortsResponseSchema: GenMessage<SetVirtualMachinePortsResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 11);
+  messageDesc(file_chalk_directvm_v1_service, 14);
+
+/**
+ * @generated from message chalk.directvm.v1.StopVirtualMachineRequest
+ */
+export type StopVirtualMachineRequest = Message<"chalk.directvm.v1.StopVirtualMachineRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message chalk.directvm.v1.StopVirtualMachineRequest.
+ * Use `create(StopVirtualMachineRequestSchema)` to create a new message.
+ */
+export const StopVirtualMachineRequestSchema: GenMessage<StopVirtualMachineRequest> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 15);
+
+/**
+ * @generated from message chalk.directvm.v1.StopVirtualMachineResponse
+ */
+export type StopVirtualMachineResponse = Message<"chalk.directvm.v1.StopVirtualMachineResponse"> & {
+  /**
+   * @generated from field: chalk.directvm.v1.VirtualMachine virtual_machine = 1;
+   */
+  virtualMachine?: VirtualMachine;
+};
+
+/**
+ * Describes the message chalk.directvm.v1.StopVirtualMachineResponse.
+ * Use `create(StopVirtualMachineResponseSchema)` to create a new message.
+ */
+export const StopVirtualMachineResponseSchema: GenMessage<StopVirtualMachineResponse> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 16);
+
+/**
+ * @generated from message chalk.directvm.v1.StartVirtualMachineRequest
+ */
+export type StartVirtualMachineRequest = Message<"chalk.directvm.v1.StartVirtualMachineRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message chalk.directvm.v1.StartVirtualMachineRequest.
+ * Use `create(StartVirtualMachineRequestSchema)` to create a new message.
+ */
+export const StartVirtualMachineRequestSchema: GenMessage<StartVirtualMachineRequest> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 17);
+
+/**
+ * @generated from message chalk.directvm.v1.StartVirtualMachineResponse
+ */
+export type StartVirtualMachineResponse = Message<"chalk.directvm.v1.StartVirtualMachineResponse"> & {
+  /**
+   * @generated from field: chalk.directvm.v1.VirtualMachine virtual_machine = 1;
+   */
+  virtualMachine?: VirtualMachine;
+};
+
+/**
+ * Describes the message chalk.directvm.v1.StartVirtualMachineResponse.
+ * Use `create(StartVirtualMachineResponseSchema)` to create a new message.
+ */
+export const StartVirtualMachineResponseSchema: GenMessage<StartVirtualMachineResponse> = /*@__PURE__*/
+  messageDesc(file_chalk_directvm_v1_service, 18);
 
 /**
  * @generated from message chalk.directvm.v1.DeleteVirtualMachineRequest
@@ -422,7 +608,7 @@ export type DeleteVirtualMachineRequest = Message<"chalk.directvm.v1.DeleteVirtu
  * Use `create(DeleteVirtualMachineRequestSchema)` to create a new message.
  */
 export const DeleteVirtualMachineRequestSchema: GenMessage<DeleteVirtualMachineRequest> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 12);
+  messageDesc(file_chalk_directvm_v1_service, 19);
 
 /**
  * @generated from message chalk.directvm.v1.DeleteVirtualMachineResponse
@@ -435,7 +621,7 @@ export type DeleteVirtualMachineResponse = Message<"chalk.directvm.v1.DeleteVirt
  * Use `create(DeleteVirtualMachineResponseSchema)` to create a new message.
  */
 export const DeleteVirtualMachineResponseSchema: GenMessage<DeleteVirtualMachineResponse> = /*@__PURE__*/
-  messageDesc(file_chalk_directvm_v1_service, 13);
+  messageDesc(file_chalk_directvm_v1_service, 20);
 
 /**
  * @generated from enum chalk.directvm.v1.VirtualMachineStatus
@@ -467,11 +653,24 @@ export enum VirtualMachineStatus {
   DELETING = 4,
 
   /**
-   * The guest powered itself off. Its disk and GPUs stay held until it is deleted.
+   * Powered off, by StopVirtualMachine or from inside. The host keeps its disk, and
+   * its GPUs, vCPUs and memory, until it is deleted.
    *
    * @generated from enum value: VIRTUAL_MACHINE_STATUS_STOPPED = 5;
    */
   STOPPED = 5,
+
+  /**
+   * @generated from enum value: VIRTUAL_MACHINE_STATUS_STOPPING = 6;
+   */
+  STOPPING = 6,
+
+  /**
+   * Then RUNNING, before the guest has booted.
+   *
+   * @generated from enum value: VIRTUAL_MACHINE_STATUS_STARTING = 7;
+   */
+  STARTING = 7,
 }
 
 /**
@@ -543,6 +742,79 @@ export const PortProtocolSchema: GenEnum<PortProtocol> = /*@__PURE__*/
   enumDesc(file_chalk_directvm_v1_service, 2);
 
 /**
+ * @generated from enum chalk.directvm.v1.PortState
+ */
+export enum PortState {
+  /**
+   * @generated from enum value: PORT_STATE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The host has not dealt with the latest `ports` and `ssh_closed` yet.
+   *
+   * @generated from enum value: PORT_STATE_PENDING = 1;
+   */
+  PENDING = 1,
+
+  /**
+   * @generated from enum value: PORT_STATE_APPLIED = 2;
+   */
+  APPLIED = 2,
+
+  /**
+   * See `errors`. The host keeps the rules it had, and Chalk tries again about every
+   * 30 seconds.
+   *
+   * @generated from enum value: PORT_STATE_FAILED = 3;
+   */
+  FAILED = 3,
+}
+
+/**
+ * Describes the enum chalk.directvm.v1.PortState.
+ */
+export const PortStateSchema: GenEnum<PortState> = /*@__PURE__*/
+  enumDesc(file_chalk_directvm_v1_service, 3);
+
+/**
+ * @generated from enum chalk.directvm.v1.PortErrorCode
+ */
+export enum PortErrorCode {
+  /**
+   * @generated from enum value: PORT_ERROR_CODE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Another VM on the host has the public port.
+   *
+   * @generated from enum value: PORT_ERROR_CODE_IN_USE = 1;
+   */
+  IN_USE = 1,
+
+  /**
+   * The host uses or reserves the public port.
+   *
+   * @generated from enum value: PORT_ERROR_CODE_NOT_AVAILABLE = 2;
+   */
+  NOT_AVAILABLE = 2,
+
+  /**
+   * The host could not change this rule. Usually temporary.
+   *
+   * @generated from enum value: PORT_ERROR_CODE_HOST_ERROR = 3;
+   */
+  HOST_ERROR = 3,
+}
+
+/**
+ * Describes the enum chalk.directvm.v1.PortErrorCode.
+ */
+export const PortErrorCodeSchema: GenEnum<PortErrorCode> = /*@__PURE__*/
+  enumDesc(file_chalk_directvm_v1_service, 4);
+
+/**
  * Private preview; may change. Whole virtual machines on dedicated GPU hosts. Unrelated to Chalk
  * containers and sandboxes. Every call acts on the environment it is made in.
  *
@@ -581,7 +853,7 @@ export const DirectVmService: GenService<{
   },
   /**
    * Replaces the VM's public ports, with SSH's. The host applies them within about 30
-   * seconds. An opened or closed port loses its existing connections.
+   * seconds, all or none; poll `port_status`. An opened or closed port loses its existing connections.
    *
    * @generated from rpc chalk.directvm.v1.DirectVmService.SetVirtualMachinePorts
    */
@@ -589,6 +861,30 @@ export const DirectVmService: GenService<{
     methodKind: "unary";
     input: typeof SetVirtualMachinePortsRequestSchema;
     output: typeof SetVirtualMachinePortsResponseSchema;
+  },
+  /**
+   * Shuts the VM down and keeps its disk, addresses and ports. The guest gets 90 seconds
+   * to shut down, then loses power. The VM is STOPPING, then STOPPED. Does nothing to a
+   * VM that is stopped. A VM that has not finished launching is FAILED_PRECONDITION.
+   *
+   * @generated from rpc chalk.directvm.v1.DirectVmService.StopVirtualMachine
+   */
+  stopVirtualMachine: {
+    methodKind: "unary";
+    input: typeof StopVirtualMachineRequestSchema;
+    output: typeof StopVirtualMachineResponseSchema;
+  },
+  /**
+   * Boots a STOPPED VM from its disk. The VM is STARTING, then RUNNING, which is before
+   * it answers SSH. Its place on the host was kept, so it does not wait for room. If it
+   * cannot start it is STOPPED again, with a `message`. Does nothing to a running VM.
+   *
+   * @generated from rpc chalk.directvm.v1.DirectVmService.StartVirtualMachine
+   */
+  startVirtualMachine: {
+    methodKind: "unary";
+    input: typeof StartVirtualMachineRequestSchema;
+    output: typeof StartVirtualMachineResponseSchema;
   },
   /**
    * Destroys the VM and its disk, then resets its GPUs. The VM is DELETING until

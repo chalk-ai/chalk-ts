@@ -69,7 +69,13 @@ if (vm?.status !== VirtualMachineStatus.RUNNING) {
 response has a `nextPageToken`, pass it as `pageToken` to get the next page.
 
 `setVirtualMachinePorts` replaces both `ports` and `sshClosed` on each call. SSH
-is open unless `sshClosed` is `true`.
+is open unless `sshClosed` is `true`. The host applies a change completely or not
+at all. Poll `portStatus` to see which ports are open, and an error for each one
+that could not be opened.
+
+`stopVirtualMachine` shuts a VM down and keeps its disk, and
+`startVirtualMachine` boots it again. Poll until the VM is `STOPPED` or
+`RUNNING`. A stopped VM keeps its GPUs until it is deleted.
 
 An environment can have 100 VMs, 20 of them provisioning. A launch beyond that
 fails with `Code.ResourceExhausted`.
