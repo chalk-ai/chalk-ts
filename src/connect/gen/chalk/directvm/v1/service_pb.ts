@@ -508,7 +508,7 @@ export const PortProtocolSchema: GenEnum<PortProtocol> = /*@__PURE__*/
   enumDesc(file_chalk_directvm_v1_service, 2);
 
 /**
- * SPIKE. Whole virtual machines on dedicated GPU hosts. Unrelated to Chalk
+ * Private preview; may change. Whole virtual machines on dedicated GPU hosts. Unrelated to Chalk
  * containers and sandboxes. Every call acts on the environment it is made in.
  *
  * @generated from service chalk.directvm.v1.DirectVmService
