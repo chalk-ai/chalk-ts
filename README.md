@@ -37,6 +37,49 @@ The deployment context also provides `projectId`,
 `environmentId`, and `teamId` for requests that need them. In Node, pass an
 absolute URL to each helper or provide `origin` to resolve the default paths.
 
+### Direct VMs (private preview)
+
+`DirectVmService` launches and manages whole virtual machines on dedicated
+hosts. It must be enabled for your environment, and it can change or be removed
+in any release.
+
+```ts
+import { createClient } from "@connectrpc/connect";
+import { createChalkTransport } from "@chalk-ai/client/connect";
+import {
+  DirectVmService,
+  VirtualMachineStatus,
+} from "@chalk-ai/client/connect/chalk/directvm/v1/service";
+
+const vms = createClient(DirectVmService, createChalkTransport());
+
+// Use a new requestId for each VM, and the same one to retry its launch.
+// spec.gpuCount is required: 0, or every GPU on the host.
+let { virtualMachine: vm } = await vms.launchVirtualMachine({ requestId, spec });
+while (vm?.status === VirtualMachineStatus.PROVISIONING) {
+  await new Promise((resolve) => setTimeout(resolve, 5_000));
+  ({ virtualMachine: vm } = await vms.getVirtualMachine({ id: vm.id }));
+}
+if (vm?.status !== VirtualMachineStatus.RUNNING) {
+  throw new Error(`The VM did not start: ${vm?.message}`);
+}
+```
+
+`listVirtualMachines` returns up to 100 VMs at a time, ordered by ID. If the
+response has a `nextPageToken`, pass it as `pageToken` to get the next page.
+
+`setVirtualMachinePorts` replaces both `ports` and `sshClosed` on each call. SSH
+is open unless `sshClosed` is `true`. The host applies a change completely or not
+at all. Poll `portStatus` to see which ports are open, and an error for each one
+that could not be opened.
+
+`stopVirtualMachine` shuts a VM down and keeps its disk, and
+`startVirtualMachine` boots it again. Poll until the VM is `STOPPED` or
+`RUNNING`. A stopped VM keeps its GPUs until it is deleted.
+
+An environment can have 100 VMs, 20 of them provisioning. A launch beyond that
+fails with `Code.ResourceExhausted`.
+
 ## Generate Types
 
 Starting in your Chalk project directory, run:
