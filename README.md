@@ -65,6 +65,15 @@ if (vm?.status !== VirtualMachineStatus.RUNNING) {
 }
 ```
 
+`listVirtualMachines` returns up to 100 VMs at a time, ordered by ID. If the
+response has a `nextPageToken`, pass it as `pageToken` to get the next page.
+
+`setVirtualMachinePorts` replaces both `ports` and `sshClosed` on each call. SSH
+is open unless `sshClosed` is `true`.
+
+An environment can have 100 VMs, 20 of them provisioning. A launch beyond that
+fails with `Code.ResourceExhausted`.
+
 ## Generate Types
 
 Starting in your Chalk project directory, run:

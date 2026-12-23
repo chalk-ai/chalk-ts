@@ -109,6 +109,39 @@ const { virtualMachine } = await virtualMachines.launchVirtualMachine({
   spec: { nodeId: "node", gpuCount: 0 },
 });
 assert.equal(virtualMachine.status, VirtualMachineStatus.PROVISIONING);
+
+const requests = [];
+const pagedVirtualMachines = createClient(DirectVmService, createChalkTransport({
+  origin,
+  useBinaryFormat: false,
+  fetch: async (url, init) => {
+    const method = String(url).split("/").pop();
+    const request = await new Response(init.body).json();
+    requests.push([method, request]);
+    if (method === "SetVirtualMachinePorts") return Response.json({ virtualMachine: request });
+    return Response.json(request.pageToken === "page-2"
+      ? { virtualMachines: [{ id: "vm-2" }] }
+      : { virtualMachines: [{ id: "vm-1" }], nextPageToken: "page-2" });
+  },
+}));
+const ids = [];
+let pageToken;
+do {
+  const page = await pagedVirtualMachines.listVirtualMachines({ limit: 1, pageToken });
+  ids.push(...page.virtualMachines.map((vm) => vm.id));
+  pageToken = page.nextPageToken;
+} while (pageToken);
+assert.deepEqual(ids, ["vm-1", "vm-2"]);
+const closed = await pagedVirtualMachines.setVirtualMachinePorts({ id: "vm-1", sshClosed: true });
+assert.equal(closed.virtualMachine.sshClosed, true);
+const opened = await pagedVirtualMachines.setVirtualMachinePorts({ id: "vm-1" });
+assert.equal(opened.virtualMachine.sshClosed, false);
+assert.deepEqual(requests, [
+  ["ListVirtualMachines", { limit: 1 }],
+  ["ListVirtualMachines", { limit: 1, pageToken: "page-2" }],
+  ["SetVirtualMachinePorts", { id: "vm-1", sshClosed: true }],
+  ["SetVirtualMachinePorts", { id: "vm-1" }],
+]);
 `]);
 } finally {
   rmSync(consumer, { recursive: true, force: true });
