@@ -37,6 +37,34 @@ The deployment context also provides `projectId`,
 `environmentId`, and `teamId` for requests that need them. In Node, pass an
 absolute URL to each helper or provide `origin` to resolve the default paths.
 
+### Direct VMs (private preview)
+
+`DirectVmService` launches and manages whole virtual machines on dedicated
+hosts. It must be enabled for your environment, and it can change or be removed
+in any release.
+
+```ts
+import { createClient } from "@connectrpc/connect";
+import { createChalkTransport } from "@chalk-ai/client/connect";
+import {
+  DirectVmService,
+  VirtualMachineStatus,
+} from "@chalk-ai/client/connect/chalk/directvm/v1/service";
+
+const vms = createClient(DirectVmService, createChalkTransport());
+
+// Use a new requestId for each VM, and the same one to retry its launch.
+// spec.gpuCount is required: 0, or every GPU on the host.
+let { virtualMachine: vm } = await vms.launchVirtualMachine({ requestId, spec });
+while (vm?.status === VirtualMachineStatus.PROVISIONING) {
+  await new Promise((resolve) => setTimeout(resolve, 5_000));
+  ({ virtualMachine: vm } = await vms.getVirtualMachine({ id: vm.id }));
+}
+if (vm?.status !== VirtualMachineStatus.RUNNING) {
+  throw new Error(`The VM did not start: ${vm?.message}`);
+}
+```
+
 ## Generate Types
 
 Starting in your Chalk project directory, run:

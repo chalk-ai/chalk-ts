@@ -25,7 +25,17 @@ try {
   writeFileSync(entry, `
 import { createClient } from "@connectrpc/connect";
 import { createChalkTransport, getChalkDeploymentContext } from "@chalk-ai/client/connect";
+import { DirectVmService, VirtualMachineStatus } from "@chalk-ai/client/connect/chalk/directvm/v1/service";
 import { ChartsService } from "@chalk-ai/client/connect/chalk/server/v1/chart";
+
+export async function launchVirtualMachine(requestId: string) {
+  const client = createClient(DirectVmService, createChalkTransport());
+  const { virtualMachine } = await client.launchVirtualMachine({
+    requestId,
+    spec: { nodeId: "node", hostname: "vm", image: "image", sshPublicKeys: ["key"], gpuCount: 0 },
+  });
+  return virtualMachine?.status === VirtualMachineStatus.PROVISIONING;
+}
 
 export async function loadCharts() {
   const context = await getChalkDeploymentContext();
@@ -55,6 +65,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createClient } from "@connectrpc/connect";
 import { createChalkTransport, getChalkDeploymentContext } from "@chalk-ai/client/connect";
+import { DirectVmService, VirtualMachineStatus } from "@chalk-ai/client/connect/chalk/directvm/v1/service";
 import { ChartsService } from "@chalk-ai/client/connect/chalk/server/v1/chart";
 
 const require = createRequire(import.meta.url);
@@ -81,6 +92,23 @@ const client = createClient(ChartsService, createChalkTransport({
   },
 }));
 assert.deepEqual((await client.getChartSnapshot({ clusterId: "cluster" })).sqlQueryStrings, ["select 1"]);
+
+const virtualMachines = createClient(DirectVmService, createChalkTransport({
+  origin,
+  useBinaryFormat: false,
+  fetch: async (url, init) => {
+    assert.equal(String(url), origin + "/api/chalk/chalk.directvm.v1.DirectVmService/LaunchVirtualMachine");
+    const request = await new Response(init.body).json();
+    // The server rejects a launch without gpuCount, so an explicit 0 has to be sent.
+    assert.deepEqual(request, { requestId: "request", spec: { nodeId: "node", gpuCount: 0 } });
+    return Response.json({ virtualMachine: { id: "vm", status: "VIRTUAL_MACHINE_STATUS_PROVISIONING" } });
+  },
+}));
+const { virtualMachine } = await virtualMachines.launchVirtualMachine({
+  requestId: "request",
+  spec: { nodeId: "node", gpuCount: 0 },
+});
+assert.equal(virtualMachine.status, VirtualMachineStatus.PROVISIONING);
 `]);
 } finally {
   rmSync(consumer, { recursive: true, force: true });
