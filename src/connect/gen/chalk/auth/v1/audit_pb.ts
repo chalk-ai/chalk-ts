@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file chalk/auth/v1/audit.proto.
  */
 export const file_chalk_auth_v1_audit: GenFile = /*@__PURE__*/
-  fileDesc("ChljaGFsay9hdXRoL3YxL2F1ZGl0LnByb3RvEg1jaGFsay5hdXRoLnYxIk0KDEF1ZGl0T3B0aW9ucxIoCgVsZXZlbBgBIAEoDjIZLmNoYWxrLmF1dGgudjEuQXVkaXRMZXZlbBITCgtkZXNjcmlwdGlvbhgCIAEoCSpWCgpBdWRpdExldmVsEhsKF0FVRElUX0xFVkVMX1VOU1BFQ0lGSUVEEAASFgoSQVVESVRfTEVWRUxfRVJST1JTEAESEwoPQVVESVRfTEVWRUxfQUxMEAI6VgoFYXVkaXQSHi5nb29nbGUucHJvdG9idWYuTWV0aG9kT3B0aW9ucxix6gEgASgLMhsuY2hhbGsuYXV0aC52MS5BdWRpdE9wdGlvbnNSBWF1ZGl0iAEBQhBaDmF1dGgvdjE7YXV0aHYxYgZwcm90bzM", [file_google_protobuf_descriptor]);
+  fileDesc("ChljaGFsay9hdXRoL3YxL2F1ZGl0LnByb3RvEg1jaGFsay5hdXRoLnYxInIKDEF1ZGl0T3B0aW9ucxIoCgVsZXZlbBgBIAEoDjIZLmNoYWxrLmF1dGgudjEuQXVkaXRMZXZlbBITCgtkZXNjcmlwdGlvbhgCIAEoCRIQCghsb2dfb25seRgDIAEoCBIRCgljb25kaXRpb24YBCABKAkqVgoKQXVkaXRMZXZlbBIbChdBVURJVF9MRVZFTF9VTlNQRUNJRklFRBAAEhYKEkFVRElUX0xFVkVMX0VSUk9SUxABEhMKD0FVRElUX0xFVkVMX0FMTBACOlYKBWF1ZGl0Eh4uZ29vZ2xlLnByb3RvYnVmLk1ldGhvZE9wdGlvbnMYseoBIAEoCzIbLmNoYWxrLmF1dGgudjEuQXVkaXRPcHRpb25zUgVhdWRpdIgBAUIQWg5hdXRoL3YxO2F1dGh2MWIGcHJvdG8z", [file_google_protobuf_descriptor]);
 
 /**
  * @generated from message chalk.auth.v1.AuditOptions
@@ -27,6 +27,39 @@ export type AuditOptions = Message<"chalk.auth.v1.AuditOptions"> & {
    * @generated from field: string description = 2;
    */
   description: string;
+
+  /**
+   * Emit an INFO audit log with the redacted audit bodies. Defaults to database storage.
+   *
+   * @generated from field: bool log_only = 3;
+   */
+  logOnly: boolean;
+
+  /**
+   * Optional boolean CEL expression evaluated after the audit level check.
+   * Only these three variables are available:
+   *   request  - the RPC's typed protobuf input, including on failure.
+   *   response - the RPC's typed protobuf output on success, null on failure.
+   *   failed   - true if the handler returned an error, false otherwise.
+   *
+   * Use proto field names (snake_case), standard CEL operators, functions
+   * and macros such as has(), exists() and all(). There are no custom
+   * functions or bindings for headers, caller identity, error details or status.
+   * Evaluation sees the original messages before redaction. Sensitive fields
+   * are still removed from logged bodies.
+   *
+   * For GetToken, "!failed && has(response.impersonated_team_id)" selects
+   * successful impersonations. "failed || has(response.impersonated_team_id)"
+   * also keeps all failures. Both guard against reading a missing response.
+   *
+   * False skips both logging and storage. True or an empty condition keeps
+   * the event subject to log_only. Invalid expressions prevent server startup.
+   * Evaluation errors emit a diagnostic and keep the event without changing
+   * the RPC result.
+   *
+   * @generated from field: string condition = 4;
+   */
+  condition: string;
 };
 
 /**
